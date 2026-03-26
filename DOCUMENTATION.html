@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Life Line — Project Documentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+        
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --primary-light: #fef2f2;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #ffffff;
+            --bg-code: #f8fafc;
+            --bg-table: #f1f5f9;
+            --accent-blue: #3b82f6;
+            --accent-green: #22c55e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 14px;
+            background: var(--bg);
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 50px;
+        }
+        
+        /* ═══ Typography ═══ */
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            line-height: 1.3;
+        }
+        
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-top: 40px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 28px;
+            margin-bottom: 10px;
+            page-break-after: avoid;
+        }
+        
+        h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+        
+        p {
+            margin-bottom: 12px;
+        }
+        
+        blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-light);
+            padding: 14px 20px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+        
+        blockquote strong {
+            color: var(--primary-dark);
+        }
+        
+        /* ═══ Lists ═══ */
+        ul, ol {
+            margin: 10px 0 16px 24px;
+        }
+        
+        li {
+            margin-bottom: 4px;
+            line-height: 1.65;
+        }
+        
+        /* ═══ Code ═══ */
+        code {
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 12.5px;
+            background: #f1f5f9;
+            color: #be185d;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 18px 22px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 16px 0;
+            font-size: 12px;
+            line-height: 1.6;
+            page-break-inside: avoid;
+        }
+        
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+            border: none;
+            font-size: 12px;
+        }
+        
+        /* ═══ Tables ═══ */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 13px;
+            page-break-inside: avoid;
+        }
+        
+        thead {
+            background: var(--primary);
+            color: white;
+        }
+        
+        th {
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            padding: 9px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        tbody tr:nth-child(even) {
+            background: var(--bg-table);
+        }
+        
+        tbody tr:hover {
+            background: #e8f0fe;
+        }
+        
+        /* ═══ Horizontal Rules ═══ */
+        hr {
+            border: none;
+            border-top: 2px solid var(--border);
+            margin: 32px 0;
+        }
+        
+        /* ═══ Links ═══ */
+        a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        /* ═══ Strong & Em ═══ */
+        strong {
+            font-weight: 600;
+        }
+        
+        /* ═══ Cover Page Styling ═══ */
+        h1:first-of-type {
+            text-align: center;
+            font-size: 36px;
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 4px;
+        }
+        
+        /* ═══ Print Styles ═══ */
+        @media print {
+            body {
+                font-size: 11pt;
+                line-height: 1.5;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 20px 30px;
+            }
+            
+            h1 {
+                font-size: 26pt;
+            }
+            
+            h2 {
+                font-size: 18pt;
+                page-break-after: avoid;
+            }
+            
+            h3 {
+                font-size: 14pt;
+                page-break-after: avoid;
+            }
+            
+            pre {
+                background: #f3f4f6 !important;
+                color: #1e293b !important;
+                border: 1px solid #d1d5db;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            pre code {
+                color: #1e293b !important;
+            }
+            
+            table {
+                font-size: 9pt;
+            }
+            
+            thead {
+                background: #dc2626 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            tbody tr:nth-child(even) {
+                background: #f8fafc !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            a {
+                color: var(--accent-blue);
+                text-decoration: none;
+            }
+        }
+        
+        /* ═══ Print Button ═══ */
+        .print-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        
+        .print-bar span {
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .print-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 10px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        
+        .print-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .print-spacer {
+            height: 60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="print-bar no-print">
+        <span>Red Life Line — Documentation</span>
+        <button class="print-btn" onclick="window.print()">📄 Save as PDF / Print</button>
+    </div>
+    <div class="print-spacer no-print"></div>
+    <div class="container">
+        <h1 id="red-life-line-complete-project-documentation">🩸 Red Life Line — Complete Project Documentation</h1>
+<blockquote>
+<p><strong>AI-Powered Blood Donation Management Platform</strong><br />
+Built by Arjun Santhosh | © 2026 Red Life Line</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-architecture-overview">Architecture Overview</a></li>
+<li><a href="#2-technology-stack">Technology Stack</a></li>
+<li><a href="#3-project-structure">Project Structure</a></li>
+<li><a href="#4-backend-deep-dive">Backend Deep Dive</a></li>
+<li><a href="#5-tab-by-tab-breakdown">Tab-by-Tab Breakdown</a></li>
+<li><a href="#51--landing-page">Landing Page</a></li>
+<li><a href="#52--donors">Donors</a></li>
+<li><a href="#53--inventory">Inventory</a></li>
+<li><a href="#54--emergency-sos">Emergency SOS</a></li>
+<li><a href="#55--ai-matching">AI Matching</a></li>
+<li><a href="#56--appointments">Appointments</a></li>
+<li><a href="#57--analytics">Analytics</a></li>
+<li><a href="#58--network">Network</a></li>
+<li><a href="#6-shared-features">Shared Features</a></li>
+<li><a href="#7-api-endpoints-reference">API Endpoints Reference</a></li>
+<li><a href="#8-data-models">Data Models</a></li>
+<li><a href="#9-ai-integration">AI Integration</a></li>
+<li><a href="#10-setup--installation">Setup &amp; Installation</a></li>
+</ol>
+<hr />
+<h2 id="1-architecture-overview">1. Architecture Overview</h2>
+<p>Red Life Line is a full-stack, AI-powered blood donation management platform. It connects donors, patients, hospitals, and blood banks through intelligent AI agents that handle everything from eligibility screening to emergency response coordination.</p>
+<h3 id="high-level-architecture">High-Level Architecture</h3>
+<pre class="highlight"><code>┌─────────────────────────────────────────────────────────┐
+│                    FRONTEND (Browser)                    │
+│  8 HTML Pages + 9 CSS Files + 8 JS Files + Chart.js     │
+│  Google Fonts (Poppins + Inter) | SVG Favicon            │
+└──────────────────────┬──────────────────────────────────┘
+                       │ HTTP (fetch API)
+                       ▼
+┌─────────────────────────────────────────────────────────┐
+│               EXPRESS.JS SERVER (port 3000)              │
+│  CORS | Morgan Logging | Rate Limiting | Error Handling  │
+├─────────────────────────────────────────────────────────┤
+│                    ROUTE HANDLERS                        │
+│  30+ API Endpoints (routes.js — 1,569 lines)            │
+│  7 Core AI Routes + Legacy Routes + CRUD + Network      │
+├─────────────────────────────────────────────────────────┤
+│                  AI LAYER                                │
+│  askClaude() → Anthropic Claude API (claude-sonnet-4-20250514)  │
+│  Fallback → generateLocalAIResponse() (keyword-based)   │
+├─────────────────────────────────────────────────────────┤
+│               IN-MEMORY DATA STORES                     │
+│  bloodInventory | donors | appointments | emergencies   │
+│  inventoryHistory | organizations | transferRequests    │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h3 id="data-flow">Data Flow</h3>
+<pre class="highlight"><code>User Action → Frontend JS (apiGet/apiPost)
+  → Express Router (/api/*)
+    → Rule-based logic (scoring, validation, calculations)
+    → askClaude() → Claude API (or local fallback)
+    → JSON Response
+  → Frontend renders UI
+</code></pre>
+
+<hr />
+<h2 id="2-technology-stack">2. Technology Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Runtime</strong></td>
+<td>Node.js v24.14.0</td>
+</tr>
+<tr>
+<td><strong>Backend</strong></td>
+<td>Express.js 4.21.0</td>
+</tr>
+<tr>
+<td><strong>AI Engine</strong></td>
+<td>Anthropic Claude API (<code>claude-sonnet-4-20250514</code>) with local fallback</td>
+</tr>
+<tr>
+<td><strong>Frontend</strong></td>
+<td>Vanilla HTML5 / CSS3 / JavaScript (ES6+)</td>
+</tr>
+<tr>
+<td><strong>Charts</strong></td>
+<td>Chart.js 4.4.1 (CDN)</td>
+</tr>
+<tr>
+<td><strong>Fonts</strong></td>
+<td>Google Fonts — Poppins (headings) + Inter (body)</td>
+</tr>
+<tr>
+<td><strong>Data Storage</strong></td>
+<td>In-memory JavaScript objects on <code>global</code></td>
+</tr>
+<tr>
+<td><strong>Middleware</strong></td>
+<td>CORS, Morgan, express-rate-limit, dotenv</td>
+</tr>
+<tr>
+<td><strong>Version Control</strong></td>
+<td>Git 2.53.0 → GitHub</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dependencies-packagejson">Dependencies (package.json)</h3>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Version</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>express</code></td>
+<td>^4.21.0</td>
+<td>Web server framework</td>
+</tr>
+<tr>
+<td><code>@anthropic-ai/sdk</code></td>
+<td>^0.30.0</td>
+<td>Claude AI API client</td>
+</tr>
+<tr>
+<td><code>cors</code></td>
+<td>^2.8.5</td>
+<td>Cross-origin resource sharing</td>
+</tr>
+<tr>
+<td><code>dotenv</code></td>
+<td>^16.4.5</td>
+<td>Environment variable loader</td>
+</tr>
+<tr>
+<td><code>morgan</code></td>
+<td>^1.10.1</td>
+<td>HTTP request logger</td>
+</tr>
+<tr>
+<td><code>express-rate-limit</code></td>
+<td>^8.3.1</td>
+<td>API rate limiting</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-project-structure">3. Project Structure</h2>
+<pre class="highlight"><code>bloodconnect/
+├── server/
+│   ├── app.js              # Express server entry point (~230 lines)
+│   │                        # Middleware, view routes, data stores, error handling
+│   └── routes.js           # All API route handlers (~1,569 lines)
+│                            # 7 AI routes + legacy + CRUD + network + decision engine
+├── views/
+│   ├── index.html          # Landing page (~584 lines)
+│   ├── donor.html          # Donor registration &amp; management (~368 lines)
+│   ├── inventory.html      # Blood inventory dashboard (~376 lines)
+│   ├── emergency.html      # Emergency SOS center (~279 lines)
+│   ├── matching.html       # AI blood matching (~390 lines)
+│   ├── appointment.html    # Appointment scheduling (~379 lines)
+│   ├── analytics.html      # Analytics dashboard (~315 lines)
+│   └── network.html        # Network integration (~300 lines)
+├── public/
+│   ├── css/
+│   │   ├── style.css       # Global styles (animations, accessibility, variables)
+│   │   ├── landing.css     # Landing page styles
+│   │   ├── donor.css       # Donor page styles
+│   │   ├── inventory.css   # Inventory page styles
+│   │   ├── emergency.css   # Emergency page styles
+│   │   ├── matching.css    # Matching page styles
+│   │   ├── appointment.css # Appointment page styles
+│   │   ├── analytics.css   # Analytics page styles
+│   │   └── network.css     # Network page styles (~500 lines)
+│   ├── js/
+│   │   ├── main.js         # Shared utilities (~728 lines)
+│   │   │                    # Toast, sidebar, clock, API helpers, page loaders
+│   │   ├── donor.js        # Donor page logic
+│   │   ├── inventory.js    # Inventory page logic (~478 lines, Chart.js)
+│   │   ├── emergency.js    # Emergency page logic
+│   │   ├── matching.js     # Matching page logic (~355 lines)
+│   │   ├── appointment.js  # Appointment page logic
+│   │   ├── analytics.js    # Analytics page logic
+│   │   └── network.js      # Network page logic (~350 lines)
+│   └── images/
+│       └── favicon.svg     # Blood drop SVG favicon
+├── .env                    # Environment variables (API key, port)
+├── .env.example            # Template for .env
+├── .gitignore              # Git ignore rules
+├── package.json            # Project metadata &amp; dependencies
+├── README.md               # Project overview &amp; setup guide
+└── DOCUMENTATION.md        # This file — complete project documentation
+</code></pre>
+
+<hr />
+<h2 id="4-backend-deep-dive">4. Backend Deep Dive</h2>
+<h3 id="server-configuration-appjs">Server Configuration (app.js)</h3>
+<p>The Express server initializes with the following middleware stack:</p>
+<ol>
+<li><strong>CORS</strong> — Allows cross-origin requests from any origin (configurable via <code>CORS_ORIGIN</code> env var)</li>
+<li><strong>Body Parsers</strong> — JSON and URL-encoded with 2MB limit</li>
+<li><strong>Morgan Logging</strong> — Color-coded status codes in dev mode, combined format in production</li>
+<li><strong>Global Rate Limiter</strong> — 300 requests per 15-minute window</li>
+<li><strong>AI Rate Limiter</strong> — 20 requests per minute for all AI endpoints</li>
+<li><strong>Static Files</strong> — Serves <code>/public</code> directory with 1-day cache in production</li>
+<li><strong>API Routes</strong> — All under <code>/api</code> prefix</li>
+<li><strong>View Routes</strong> — 8 HTML pages served from <code>/views</code></li>
+<li><strong>404 Handler</strong> — JSON for API, redirect for pages</li>
+<li><strong>Global Error Handler</strong> — Stack traces in dev, clean messages in production</li>
+</ol>
+<h3 id="in-memory-data-stores">In-Memory Data Stores</h3>
+<p>The server maintains 7 data stores on the <code>global</code> object:</p>
+<table>
+<thead>
+<tr>
+<th>Store</th>
+<th>Records</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bloodInventory</code></td>
+<td>8</td>
+<td>Stock levels for each blood type (A+, A-, B+, B-, O+, O-, AB+, AB-)</td>
+</tr>
+<tr>
+<td><code>donors</code></td>
+<td>8</td>
+<td>Registered donor profiles with full medical data</td>
+</tr>
+<tr>
+<td><code>appointments</code></td>
+<td>7</td>
+<td>Scheduled donation appointments</td>
+</tr>
+<tr>
+<td><code>emergencyRequests</code></td>
+<td>3</td>
+<td>Active/resolved emergency blood requests</td>
+</tr>
+<tr>
+<td><code>inventoryHistory</code></td>
+<td>10</td>
+<td>Transaction log (units added/used per blood type)</td>
+</tr>
+<tr>
+<td><code>organizations</code></td>
+<td>8</td>
+<td>Partner hospitals, blood banks, NGOs</td>
+</tr>
+<tr>
+<td><code>transferRequests</code></td>
+<td>5</td>
+<td>Inter-organization blood transfer records</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-tab-by-tab-breakdown">5. Tab-by-Tab Breakdown</h2>
+<hr />
+<h3 id="51-landing-page">5.1 🏠 Landing Page</h3>
+<p><strong>Route:</strong> <code>/</code> → <code>views/index.html</code><br />
+<strong>Styles:</strong> <code>landing.css</code><br />
+<strong>Scripts:</strong> Inline <code>&lt;script&gt;</code> (no external JS file)</p>
+<h4 id="purpose">Purpose</h4>
+<p>Public-facing marketing homepage designed to attract donors and partner hospitals. Uses a traditional navbar layout (not the dashboard sidebar).</p>
+<h4 id="sections">Sections</h4>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Navbar</strong></td>
+<td>Logo, nav links (Home, Find Donor, Blood Inventory, Emergency SOS, Analytics, Network, Login), pulsing "Donate Now" CTA, hamburger menu for mobile</td>
+</tr>
+<tr>
+<td><strong>Hero</strong></td>
+<td>Animated floating blood drops, gradient headline "Every Drop Saves a Life", two CTAs: "I Want to Donate" → <code>/donor</code>, "I Need Blood" → <code>/emergency</code></td>
+</tr>
+<tr>
+<td><strong>Counter Cards</strong></td>
+<td>4 animated counters (15,847 Donors, 342 Donations Today, 48,250 Lives Saved, 520 Blood Banks) using <code>requestAnimationFrame</code> with cubic easing</td>
+</tr>
+<tr>
+<td><strong>Stats Bar</strong></td>
+<td>99.7% Match Accuracy, 3min Emergency Response, 24/7 AI Monitoring, 150+ Partner Hospitals</td>
+</tr>
+<tr>
+<td><strong>How It Works</strong></td>
+<td>4-step timeline: Register → Get Matched → Donate → Save a Life</td>
+</tr>
+<tr>
+<td><strong>AI Features</strong></td>
+<td>6 agent cards showcasing the platform's AI capabilities with performance stats</td>
+</tr>
+<tr>
+<td><strong>CTA Section</strong></td>
+<td>"Ready to Save Lives?" with registration and partnership links</td>
+</tr>
+<tr>
+<td><strong>Footer</strong></td>
+<td>Emergency hotline (1800-BLOOD-NOW), social links, platform links, contact info</td>
+</tr>
+</tbody>
+</table>
+<h4 id="key-technical-details">Key Technical Details</h4>
+<ul>
+<li><strong>Scroll Animations:</strong> <code>IntersectionObserver</code> with 20% threshold triggers visibility classes</li>
+<li><strong>Counter Animation:</strong> <code>requestAnimationFrame</code> with cubic easing: <code>1 - Math.pow(1 - progress, 3)</code></li>
+<li><strong>Navbar:</strong> Adds <code>.scrolled</code> class on <code>window.scrollY &gt; 50</code> for sticky background</li>
+<li><strong>Mobile Navigation:</strong> Hamburger toggle with CSS transform transitions</li>
+<li><strong>Auto-trigger:</strong> Hero section gets <code>.visible</code> class on page load with staggered card animations</li>
+</ul>
+<hr />
+<h3 id="52-donors">5.2 👥 Donors</h3>
+<p><strong>Route:</strong> <code>/donor</code> → <code>views/donor.html</code><br />
+<strong>Styles:</strong> <code>style.css</code> + <code>donor.css</code><br />
+<strong>Scripts:</strong> <code>main.js</code> + <code>donor.js</code></p>
+<h4 id="purpose_1">Purpose</h4>
+<p>Register new blood donors and manage existing donor records with AI-powered eligibility screening.</p>
+<h4 id="ui-components">UI Components</h4>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stats Row</strong></td>
+<td>4 cards: Total Donors, Eligible Now, Under Review, Total Donations</td>
+</tr>
+<tr>
+<td><strong>Registration Form</strong></td>
+<td>3-section form: Personal Info → Contact Details → Medical History</td>
+</tr>
+<tr>
+<td><strong>AI Eligibility Panel</strong></td>
+<td>Shows pass/fail for each screening criterion after form submission</td>
+</tr>
+<tr>
+<td><strong>Donor Profile Card</strong></td>
+<td>Appears after registration with blood badge, status, next eligible date</td>
+</tr>
+<tr>
+<td><strong>Donors Table</strong></td>
+<td>Searchable/filterable table of all registered donors with delete action</td>
+</tr>
+<tr>
+<td><strong>AI Chat</strong></td>
+<td>Chat widget for donor eligibility questions</td>
+</tr>
+</tbody>
+</table>
+<h4 id="how-registration-works-data-flow">How Registration Works (Data Flow)</h4>
+<pre class="highlight"><code>1. User fills out donor form (name, age, gender, blood type, phone,
+   email, city, state, pincode, last donation, medical conditions)
+
+2. Form submits → POST /api/check-eligibility
+
+3. Backend performs RULE-BASED CHECKS:
+   ├── Age: Must be 18-65 years
+   ├── Weight: Minimum 50 kg
+   ├── Hemoglobin: ≥ 12.5 g/dL (female), ≥ 13.0 g/dL (male)
+   ├── Donation Interval: 56-day minimum since last donation
+   ├── Medical Conditions:
+   │   ├── Disqualifying: Heart Disease, HIV, Hepatitis, Cancer → INELIGIBLE
+   │   └── Reviewable: Diabetes, High BP, Thyroid, Asthma → NEEDS REVIEW
+   ├── Recent Surgery: 6-12 month deferral
+   └── Recent Travel: Risk area deferral
+
+4. Results sent to Claude AI for professional medical assessment
+
+5. Response returned to frontend:
+   {
+     eligible: true/false,
+     status: &quot;eligible&quot; | &quot;not-eligible&quot;,
+     summary: &quot;...&quot;,
+     reasons: [{ criterion, pass, message }],
+     nextDonationDate: &quot;...&quot;,
+     aiAnalysis: &quot;Claude's assessment&quot;
+   }
+
+6. Frontend renders:
+   ├── Eligibility card with ✅/❌ per criterion
+   ├── AI assessment text
+   ├── Donor profile card (if registered)
+   └── Updates donors table
+</code></pre>
+
+<h4 id="api-endpoints-used">API Endpoints Used</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/donors</code></td>
+<td>Fetch all registered donors</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/donors</code></td>
+<td>Register a new donor</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/donors/:id</code></td>
+<td>Remove a donor</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/check-eligibility</code></td>
+<td>AI-powered eligibility screening</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="53-inventory">5.3 🩸 Inventory</h3>
+<p><strong>Route:</strong> <code>/inventory</code> → <code>views/inventory.html</code><br />
+<strong>Styles:</strong> <code>style.css</code> + <code>inventory.css</code><br />
+<strong>Scripts:</strong> <code>main.js</code> + <code>inventory.js</code> + Chart.js (CDN)</p>
+<h4 id="purpose_2">Purpose</h4>
+<p>Real-time blood stock management with visual dashboards, Chart.js analytics, AI-powered predictions, and quick action buttons.</p>
+<h4 id="ui-components_1">UI Components</h4>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stats Row</strong></td>
+<td>5 cards: Total Units (195), Critical Types, Adequate Types, Types Tracked (8), Low Stock Types</td>
+</tr>
+<tr>
+<td><strong>Blood Group Cards</strong></td>
+<td>8 cards (one per blood type) with progress bars, +/- buttons, color-coded status</td>
+</tr>
+<tr>
+<td><strong>AI Inventory Agent</strong></td>
+<td>"Analyze" button triggers comprehensive AI inventory analysis</td>
+</tr>
+<tr>
+<td><strong>Quick Actions</strong></td>
+<td>4 buttons (O−, O+, A+, B+) for rapid unit requests</td>
+</tr>
+<tr>
+<td><strong>Critical Alert Box</strong></td>
+<td>Auto-shows when stock levels are dangerously low</td>
+</tr>
+<tr>
+<td><strong>Bar Chart</strong></td>
+<td>Current stock levels by blood group</td>
+</tr>
+<tr>
+<td><strong>Line Chart</strong></td>
+<td>30-day inventory trends</td>
+</tr>
+<tr>
+<td><strong>Pie Chart</strong></td>
+<td>Usage distribution across blood types</td>
+</tr>
+<tr>
+<td><strong>History Table</strong></td>
+<td>Filterable by blood group and date range, shows 10 recent transactions</td>
+</tr>
+<tr>
+<td><strong>Add/Update Modal</strong></td>
+<td>Form for blood bank, blood group, operation (add/remove), units, dates, notes</td>
+</tr>
+<tr>
+<td><strong>Request Units Modal</strong></td>
+<td>Quick request form with blood group, units, hospital, urgency</td>
+</tr>
+<tr>
+<td><strong>AI Chat</strong></td>
+<td>Inventory-specific chat for optimization questions</td>
+</tr>
+</tbody>
+</table>
+<h4 id="blood-group-card-color-coding">Blood Group Card Color Coding</h4>
+<table>
+<thead>
+<tr>
+<th>Stock Level</th>
+<th>Color</th>
+<th>Label</th>
+<th>Threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical</td>
+<td>🔴 Red</td>
+<td>⚠ Critical</td>
+<td>&lt; 10 units</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>🟠 Orange</td>
+<td>⚡ Low</td>
+<td>10-19 units</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>🟢 Green</td>
+<td>✓ Normal</td>
+<td>20-39 units</td>
+</tr>
+<tr>
+<td>Well Stocked</td>
+<td>🔵 Blue</td>
+<td>★ Well Stocked</td>
+<td>≥ 40 units</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ai-inventory-analysis-post-apiinventory-analysis">AI Inventory Analysis (POST /api/inventory-analysis)</h4>
+<p>When the user clicks "Analyze", the backend:</p>
+<ol>
+<li>Computes analytics from current inventory + transaction history</li>
+<li>Identifies critical types (&lt; 10 units), low types (10-20), adequate types (&gt; 20)</li>
+<li>Calculates daily usage rate from history</li>
+<li>Maps eligible donors per blood type</li>
+<li>Sends all data to Claude AI with a detailed prompt</li>
+<li>Returns structured response:</li>
+<li>🚨 Critical Alerts — Types needing immediate replenishment</li>
+<li>📊 Stock Assessment — Status of each blood type</li>
+<li>📉 7-Day Shortage Predictions — Which types may run out</li>
+<li>📞 Donor Outreach Priority — Which groups to contact first</li>
+<li>💡 Optimization Recommendations — 3 actionable improvements</li>
+</ol>
+<h4 id="api-endpoints-used_1">API Endpoints Used</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/inventory</code></td>
+<td>Fetch current stock levels</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/inventory/:type</code></td>
+<td>Update units for a blood type</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/inventory/history</code></td>
+<td>Fetch transaction history</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/inventory/transaction</code></td>
+<td>Record a new transaction</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/inventory-analysis</code></td>
+<td>AI-powered inventory analysis</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="54-emergency-sos">5.4 🚨 Emergency SOS</h3>
+<p><strong>Route:</strong> <code>/emergency</code> → <code>views/emergency.html</code><br />
+<strong>Styles:</strong> <code>style.css</code> + <code>emergency.css</code><br />
+<strong>Scripts:</strong> <code>main.js</code> + <code>emergency.js</code></p>
+<h4 id="purpose_3">Purpose</h4>
+<p>Submit urgent blood requests and receive AI-generated emergency response strategies including donor SOS messages, action plans, and alternative blood group recommendations.</p>
+<h4 id="ui-components_2">UI Components</h4>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stats Row</strong></td>
+<td>4 cards: Active Emergencies, Searching Donors, Fulfilled, Donors Contacted</td>
+</tr>
+<tr>
+<td><strong>Emergency Form</strong></td>
+<td>4 sections: Patient &amp; Hospital → Contact → Location → Urgency Level</td>
+</tr>
+<tr>
+<td><strong>Urgency Selector</strong></td>
+<td>3 visual radio cards: 🔴 CRITICAL (&lt; 2hrs), 🟠 HIGH (today), 🟡 MEDIUM (2 days)</td>
+</tr>
+<tr>
+<td><strong>AI Response Agent</strong></td>
+<td>Displays full emergency strategy after form submission</td>
+</tr>
+<tr>
+<td><strong>Live Emergency Alerts</strong></td>
+<td>Real-time alert cards for active emergencies</td>
+</tr>
+<tr>
+<td><strong>Emergency Response Map</strong></td>
+<td>Placeholder for donor/hospital location visualization</td>
+</tr>
+<tr>
+<td><strong>Live Tracker</strong></td>
+<td>Grid of all emergency cards with status, urgency, and "Mark Resolved" button</td>
+</tr>
+<tr>
+<td><strong>AI Chat</strong></td>
+<td>Emergency-specific advisor for protocols and strategies</td>
+</tr>
+</tbody>
+</table>
+<h4 id="emergency-response-flow">Emergency Response Flow</h4>
+<pre class="highlight"><code>1. User submits emergency form (patient, hospital, blood type,
+   units, urgency, contact, location)
+
+2. POST /api/emergency-response
+
+3. Backend:
+   ├── Checks inventory for requested blood type
+   ├── Finds compatible donors using COMPAT_MAP
+   ├── Identifies exact-match vs compatible donors
+   ├── Calculates compatible stock across all blood types
+   ├── Auto-creates emergency record in data store
+   └── Sends everything to Claude AI
+
+4. Claude AI generates:
+   ├── 🚨 IMMEDIATE ACTION PLAN — Step-by-step protocol
+   ├── 📱 DONOR SOS MESSAGE — Ready-to-send SMS template
+   ├── ⏱ ESTIMATED RESPONSE TIME — Based on urgency
+   ├── 🔄 ALTERNATIVE BLOOD GROUPS — If primary insufficient
+   ├── 🏥 NEARBY BLOOD BANKS — Location-based recommendations
+   └── ⚠ CRITICAL NOTES — Medical considerations
+
+5. Response includes:
+   {
+     emergencyId: 4,
+     response: &quot;AI strategy text&quot;,
+     contactedDonors: [...],
+     inventoryAvailable: 20,
+     compatibleStock: { &quot;O-&quot;: 20, ... },
+     totalCompatibleDonors: 5,
+     estimatedResponseTime: &quot;15-30 minutes&quot;,
+     alternatives: [&quot;O+&quot;, &quot;A-&quot;, ...]
+   }
+</code></pre>
+
+<h4 id="estimated-response-times">Estimated Response Times</h4>
+<table>
+<thead>
+<tr>
+<th>Urgency</th>
+<th>Response Time</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical</td>
+<td>15-30 minutes</td>
+<td>Surgery in &lt; 2 hours</td>
+</tr>
+<tr>
+<td>High</td>
+<td>1-3 hours</td>
+<td>Needed within today</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>6-12 hours</td>
+<td>Needed within 2 days</td>
+</tr>
+</tbody>
+</table>
+<h4 id="api-endpoints-used_2">API Endpoints Used</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/emergency-response</code></td>
+<td>Submit emergency + get AI strategy</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/emergencies</code></td>
+<td>Fetch all emergency requests</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/emergencies</code></td>
+<td>Create emergency (CRUD)</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/emergencies/:id/resolve</code></td>
+<td>Mark emergency as fulfilled</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="55-ai-matching">5.5 🔗 AI Matching</h3>
+<p><strong>Route:</strong> <code>/matching</code> → <code>views/matching.html</code><br />
+<strong>Styles:</strong> <code>style.css</code> + <code>matching.css</code><br />
+<strong>Scripts:</strong> <code>main.js</code> + <code>matching.js</code></p>
+<h4 id="purpose_4">Purpose</h4>
+<p>Find the best donor-patient matches using an AI scoring algorithm and comprehensive blood compatibility analysis.</p>
+<h4 id="ui-components_3">UI Components</h4>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Patient Form</strong></td>
+<td>Patient name, age, hospital, doctor, blood group, units, procedure, date/time, urgency, special requirements</td>
+</tr>
+<tr>
+<td><strong>Match Results</strong></td>
+<td>Ranked donor cards with match score, acceptance likelihood, contact info</td>
+</tr>
+<tr>
+<td><strong>Compatibility Matrix</strong></td>
+<td>Interactive 8×8 grid showing donor→recipient compatibility</td>
+</tr>
+<tr>
+<td><strong>Compatible Donors Table</strong></td>
+<td>Available donors with blood badge, score, history, quick-contact links</td>
+</tr>
+<tr>
+<td><strong>AI Chat</strong></td>
+<td>Blood compatibility and cross-matching questions</td>
+</tr>
+</tbody>
+</table>
+<h4 id="donor-scoring-algorithm">Donor Scoring Algorithm</h4>
+<p>When a match request is submitted (<code>POST /api/match-donors</code>), each eligible donor is scored on a 0-99 scale:</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Points</th>
+<th>Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blood Type Match</strong></td>
+<td>+25 (exact) / +10 (compatible)</td>
+<td>Exact type gets highest priority</td>
+</tr>
+<tr>
+<td><strong>Days Since Last Donation</strong></td>
+<td>+15 (&gt; 90 days) / +8 (&gt; 60) / +2 (recent)</td>
+<td>Longer recovery = better candidate</td>
+</tr>
+<tr>
+<td><strong>Donation Experience</strong></td>
+<td>+10 (≥ 10 donations) / +6 (≥ 5) / +2 (new)</td>
+<td>Experienced donors preferred</td>
+</tr>
+<tr>
+<td><strong>Availability</strong></td>
+<td>+5</td>
+<td>Currently marked as available</td>
+</tr>
+<tr>
+<td><strong>Base Score</strong></td>
+<td>50</td>
+<td>Starting baseline</td>
+</tr>
+</tbody>
+</table>
+<p>Acceptance likelihood: <strong>High</strong> (≥ 85), <strong>Medium</strong> (≥ 65), <strong>Low</strong> (&lt; 65)</p>
+<h4 id="blood-type-compatibility-map-compat_map">Blood Type Compatibility Map (COMPAT_MAP)</h4>
+<pre class="highlight"><code>Patient Needs → Can Receive From:
+─────────────────────────────────
+A+  → A+, A-, O+, O-
+A-  → A-, O-
+B+  → B+, B-, O+, O-
+B-  → B-, O-
+AB+ → A+, A-, B+, B-, AB+, AB-, O+, O- (Universal Recipient)
+AB- → A-, B-, AB-, O-
+O+  → O+, O-
+O-  → O- (Universal Donor only)
+</code></pre>
+
+<h4 id="claude-ai-enhancement">Claude AI Enhancement</h4>
+<p>After scoring, Claude AI provides:<br />
+1. <strong>Match Analysis</strong> — Assessment of donor availability vs. requirement<br />
+2. <strong>Top Donor Recommendations</strong> — Why top 3 are best suited<br />
+3. <strong>Outreach Message</strong> — Ready-to-send SMS template<br />
+4. <strong>Acceptance Prediction</strong> — Likelihood each top donor will respond<br />
+5. <strong>Alternatives</strong> — Compatible types if primary is insufficient<br />
+6. <strong>Clinical Notes</strong> — Medical considerations for the procedure</p>
+<h4 id="api-endpoints-used_3">API Endpoints Used</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/match-donors</code></td>
+<td>Full AI-powered matching with scoring</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai/match</code></td>
+<td>Simple legacy match endpoint</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="56-appointments">5.6 📅 Appointments</h3>
+<p><strong>Route:</strong> <code>/appointment</code> → <code>views/appointment.html</code><br />
+<strong>Styles:</strong> <code>style.css</code> + <code>appointment.css</code><br />
+<strong>Scripts:</strong> <code>main.js</code> + <code>appointment.js</code></p>
+<h4 id="purpose_5">Purpose</h4>
+<p>Schedule, confirm, and manage blood donation appointments with AI-powered guidance including pre-donation instructions and post-donation care.</p>
+<h4 id="ui-components_4">UI Components</h4>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stats Row</strong></td>
+<td>Total Appointments, Confirmed, Pending, Completed</td>
+</tr>
+<tr>
+<td><strong>Schedule Form</strong></td>
+<td>Donor name/dropdown, date, time, center, donation type, notes</td>
+</tr>
+<tr>
+<td><strong>AI Agent Panel</strong></td>
+<td>Shows AI response with eligibility, available slots, prep instructions</td>
+</tr>
+<tr>
+<td><strong>Appointments List</strong></td>
+<td>Cards with date badge, donor info, status, Confirm/Cancel buttons</td>
+</tr>
+<tr>
+<td><strong>AI Chat</strong></td>
+<td>Scheduling and donation preparation questions</td>
+</tr>
+</tbody>
+</table>
+<h4 id="appointment-scheduling-flow">Appointment Scheduling Flow</h4>
+<pre class="highlight"><code>1. User fills form (donor, date, time, center, donation type)
+
+2. POST /api/schedule-appointment
+
+3. Backend:
+   ├── Looks up donor in database (by ID or name)
+   ├── Checks 56-day donation interval
+   │   ├── If &lt; 56 days → eligibility warning + next eligible date
+   │   └── If ≥ 56 days → eligible ✅
+   ├── Checks for time slot conflicts at same center
+   ├── Creates appointment record (status: &quot;pending&quot;)
+   └── Sends to Claude AI
+
+4. Claude AI generates:
+   ├── 📋 ELIGIBILITY STATUS — Can this donor donate?
+   ├── ⏰ BEST TIME SLOTS — Available alternatives
+   ├── ✉️ CONFIRMATION MESSAGE — SMS template
+   ├── 📝 PRE-DONATION INSTRUCTIONS — Preparation tips
+   └── 🩹 POST-DONATION CARE — Recovery instructions
+
+5. Appointment statuses: pending → confirmed → completed | cancelled
+</code></pre>
+
+<h4 id="donation-types">Donation Types</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Duration</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole Blood</td>
+<td>8-10 min (1hr total)</td>
+<td>Standard blood donation</td>
+</tr>
+<tr>
+<td>Platelets</td>
+<td>1.5-2.5 hours</td>
+<td>Platelet apheresis</td>
+</tr>
+<tr>
+<td>Plasma</td>
+<td>45-60 minutes</td>
+<td>Plasma collection</td>
+</tr>
+</tbody>
+</table>
+<h4 id="available-centers">Available Centers</h4>
+<ul>
+<li>City Blood Bank</li>
+<li>Red Cross Center</li>
+<li>Apollo Hospital Blood Bank</li>
+<li>Community Hospital</li>
+<li>St. Mary's Hospital</li>
+</ul>
+<h4 id="api-endpoints-used_4">API Endpoints Used</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/schedule-appointment</code></td>
+<td>Schedule with AI guidance</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/appointments</code></td>
+<td>Fetch all appointments</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/appointments</code></td>
+<td>Create appointment (CRUD)</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/appointments/:id/confirm</code></td>
+<td>Confirm an appointment</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/appointments/:id</code></td>
+<td>Cancel an appointment</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="57-analytics">5.7 📈 Analytics</h3>
+<p><strong>Route:</strong> <code>/analytics</code> → <code>views/analytics.html</code><br />
+<strong>Styles:</strong> <code>style.css</code> + <code>analytics.css</code><br />
+<strong>Scripts:</strong> <code>main.js</code> + <code>analytics.js</code> + Chart.js (CDN)</p>
+<h4 id="purpose_6">Purpose</h4>
+<p>Comprehensive data visualization and AI-generated insights across the entire platform, including report generation, leaderboards, and trend analysis.</p>
+<h4 id="ui-components_5">UI Components</h4>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metric Cards</strong></td>
+<td>Lives Saved, Monthly Donations, Emergency Response Rate, Most Needed Type, Avg Response Time</td>
+</tr>
+<tr>
+<td><strong>Report Generator</strong></td>
+<td>Select type (Monthly/Inventory/Emergency/Donor) + date range → AI report</td>
+</tr>
+<tr>
+<td><strong>Monthly Trends Chart</strong></td>
+<td>Line chart of donation trends over 6 months</td>
+</tr>
+<tr>
+<td><strong>Inventory Timeline</strong></td>
+<td>30-day area chart of total inventory units</td>
+</tr>
+<tr>
+<td><strong>Blood Type Distribution</strong></td>
+<td>Doughnut chart of donor blood types</td>
+</tr>
+<tr>
+<td><strong>Age Group Distribution</strong></td>
+<td>Bar chart of donor ages</td>
+</tr>
+<tr>
+<td><strong>Emergency Fulfillment</strong></td>
+<td>Pie chart of fulfilled vs. in-progress</td>
+</tr>
+<tr>
+<td><strong>Donor Leaderboard</strong></td>
+<td>Top 10 donors with Platinum/Gold/Silver/Bronze badges</td>
+</tr>
+<tr>
+<td><strong>Top Cities</strong></td>
+<td>Bar chart of donations by city</td>
+</tr>
+<tr>
+<td><strong>AI Insights Panel</strong></td>
+<td>Auto-generated insights, predictions, recommendations, trends</td>
+</tr>
+<tr>
+<td><strong>AI Chat</strong></td>
+<td>Analytics and forecasting questions</td>
+</tr>
+</tbody>
+</table>
+<h4 id="report-types-post-apigenerate-report">Report Types (POST /api/generate-report)</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Content Generated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Monthly</strong></td>
+<td>Executive Summary, Key Metrics, Blood Group Analysis, Month-over-Month Comparison, Recommendations</td>
+</tr>
+<tr>
+<td><strong>Inventory</strong></td>
+<td>Stock Levels, Critical Alerts, Expiry Risk Assessment, Replenishment Plan, 7-Day Forecast</td>
+</tr>
+<tr>
+<td><strong>Emergency</strong></td>
+<td>Response Summary, Fulfillment Rate, Time Analysis, Resource Utilization, Improvements</td>
+</tr>
+<tr>
+<td><strong>Donor</strong></td>
+<td>Demographics, Top Contributors, Blood Type Distribution, Geographic Analysis, Retention, Growth Plan</td>
+</tr>
+</tbody>
+</table>
+<h4 id="analytics-metrics-computed-get-apianalytics">Analytics Metrics Computed (GET /api/analytics)</h4>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lives Saved</td>
+<td>Total donations × 3</td>
+</tr>
+<tr>
+<td>Most Needed</td>
+<td>Blood type with lowest stock</td>
+</tr>
+<tr>
+<td>Avg Response Time</td>
+<td>Mean of urgency-based estimates (critical=18min, high=35min, medium=52min)</td>
+</tr>
+<tr>
+<td>Donor Leaderboard</td>
+<td>Top 10 by donation count with badge tiers</td>
+</tr>
+<tr>
+<td>Age Groups</td>
+<td>18-25, 26-35, 36-45, 46-55, 56-65</td>
+</tr>
+<tr>
+<td>Monthly Trends</td>
+<td>Simulated with random variation + growth factor</td>
+</tr>
+<tr>
+<td>Inventory Timeline</td>
+<td>30-day simulated stock levels around current total</td>
+</tr>
+</tbody>
+</table>
+<h4 id="leaderboard-badges">Leaderboard Badges</h4>
+<table>
+<thead>
+<tr>
+<th>Badge</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🏆 Platinum</td>
+<td>≥ 15 donations</td>
+</tr>
+<tr>
+<td>🥇 Gold</td>
+<td>≥ 10 donations</td>
+</tr>
+<tr>
+<td>🥈 Silver</td>
+<td>≥ 5 donations</td>
+</tr>
+<tr>
+<td>🥉 Bronze</td>
+<td>&lt; 5 donations</td>
+</tr>
+</tbody>
+</table>
+<h4 id="api-endpoints-used_5">API Endpoints Used</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/analytics</code></td>
+<td>Full analytics dashboard data + AI insights</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/generate-report</code></td>
+<td>AI-generated detailed report</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai/analytics</code></td>
+<td>Legacy AI analytics endpoint</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="58-network">5.8 🏥 Network</h3>
+<p><strong>Route:</strong> <code>/network</code> → <code>views/network.html</code><br />
+<strong>Styles:</strong> <code>style.css</code> + <code>network.css</code><br />
+<strong>Scripts:</strong> <code>main.js</code> + <code>network.js</code></p>
+<h4 id="purpose_7">Purpose</h4>
+<p>Inter-organization integration hub with 4 tabs: partner management, demand forecasting, AI decision engine for smart blood bank selection, and inter-org blood transfer management.</p>
+<h4 id="tab-1-partners">Tab 1 — Partners</h4>
+<p>Displays all 8 partner organizations (hospitals, blood banks, NGOs) as detailed cards.</p>
+<p><strong>Each card shows:</strong><br />
+- Organization name and type badge (Hospital / Blood Bank / Private Org)<br />
+- City and address<br />
+- Inventory summary across all 8 blood types<br />
+- Fulfillment rate (%)<br />
+- Average response time (minutes)<br />
+- Partnership tier (Premium / Standard / Basic)<br />
+- Operating hours<br />
+- Specializations (Whole Blood, Platelets, Plasma, Cryoprecipitate, Rare Types)</p>
+<p><strong>Pre-seeded Organizations:</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Type</th>
+<th>City</th>
+<th>Fulfillment</th>
+<th>Response</th>
+<th>Tier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>City Central Blood Bank</td>
+<td>Blood Bank</td>
+<td>Mumbai</td>
+<td>94%</td>
+<td>22 min</td>
+<td>Premium</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Red Cross Center</td>
+<td>Blood Bank</td>
+<td>Chennai</td>
+<td>88%</td>
+<td>30 min</td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Apollo Hospital Blood Bank</td>
+<td>Hospital</td>
+<td>Hyderabad</td>
+<td>91%</td>
+<td>18 min</td>
+<td>Premium</td>
+</tr>
+<tr>
+<td>4</td>
+<td>LifeBlood Foundation</td>
+<td>Private Org</td>
+<td>Bangalore</td>
+<td>82%</td>
+<td>35 min</td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>5</td>
+<td>St. Mary's Hospital</td>
+<td>Hospital</td>
+<td>Kochi</td>
+<td>86%</td>
+<td>25 min</td>
+<td>Premium</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Community Hospital</td>
+<td>Hospital</td>
+<td>Delhi</td>
+<td>90%</td>
+<td>20 min</td>
+<td>Premium</td>
+</tr>
+<tr>
+<td>7</td>
+<td>BloodConnect NGO</td>
+<td>Private Org</td>
+<td>Pune</td>
+<td>78%</td>
+<td>40 min</td>
+<td>Basic</td>
+</tr>
+<tr>
+<td>8</td>
+<td>AIIMS Blood Centre</td>
+<td>Hospital</td>
+<td>Delhi</td>
+<td>97%</td>
+<td>12 min</td>
+<td>Premium</td>
+</tr>
+</tbody>
+</table>
+<h4 id="tab-2-demand-forecast">Tab 2 — Demand Forecast</h4>
+<p>Select a forecast period (3/7/14/30 days) → <code>POST /api/demand-forecast</code></p>
+<p><strong>Forecasting Algorithm:</strong></p>
+<p>For each blood type, the system calculates:</p>
+<pre class="highlight"><code>Predicted Daily Demand = avgDailyUsage × seasonalFactor × emergencyFactor × populationFactor
+
+Where:
+├── avgDailyUsage = totalUsed / transactionCount (from history)
+├── seasonalFactor = 1.2 (weekdays) or 0.85 (weekends)
+├── emergencyFactor = 1 + (activeEmergencies × 0.15)
+└── populationFactor = weighted by blood type prevalence:
+    O+ = 1.35 (most common)
+    A+ = 1.25
+    B+ = 1.20
+    O- = 1.10
+    A- = 0.90
+    AB+ = 0.85
+    B- = 0.80
+    AB- = 0.65 (rarest)
+</code></pre>
+
+<p><strong>Output includes:</strong><br />
+- <strong>Risk Cards</strong> — Color-coded per blood type (Critical/High/Moderate/Low)<br />
+- <strong>Daily Forecast Table</strong> — Day-by-day projected stock levels<br />
+- <strong>Days Until Shortage</strong> — Per blood type<br />
+- <strong>Recommended Restock</strong> — Quantity = predictedDemand + 7-day safety buffer - currentStock<br />
+- <strong>Network Availability</strong> — Total stock across all partner organizations<br />
+- <strong>AI Analysis</strong> — Claude provides shortage alerts, demand patterns, restocking priority, network redistribution plan, collection drive suggestions</p>
+<p><strong>Risk Level Thresholds:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Days to Shortage</th>
+<th>Color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical</td>
+<td>≤ 2 days</td>
+<td>🔴 Red</td>
+</tr>
+<tr>
+<td>High</td>
+<td>≤ 5 days</td>
+<td>🟠 Orange</td>
+</tr>
+<tr>
+<td>Moderate</td>
+<td>≤ 10 days</td>
+<td>🟡 Yellow</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>&gt; 10 days</td>
+<td>🟢 Green</td>
+</tr>
+</tbody>
+</table>
+<h4 id="tab-3-ai-decision-engine">Tab 3 — AI Decision Engine</h4>
+<p>The crown jewel of the platform. Input a blood requirement and the AI Decision Engine selects the <strong>best blood bank</strong> using a multi-criteria scoring algorithm.</p>
+<p><strong>Input:</strong> Blood type, units, urgency, city, hospital, procedure</p>
+<p><strong>7-Criteria Scoring Algorithm (POST /api/ai-decision):</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Criterion</th>
+<th>Max Points</th>
+<th>How it's Scored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Stock Availability</strong></td>
+<td>30</td>
+<td>Full stock = 30, partial = proportional to 20, none = 0</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Fulfillment Rate</strong></td>
+<td>20</td>
+<td>Organization's historical success rate ÷ 5</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Response Time</strong></td>
+<td>20</td>
+<td>≤15min = 20, ≤25min = 16, ≤35min = 12, ≤45min = 8, &gt;45min = 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Proximity</strong></td>
+<td>15</td>
+<td>Haversine distance: &lt;10km = 15, &lt;50km = 12, &lt;100km = 9, &lt;300km = 6, else = 3. Same city = 15</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Partnership Tier</strong></td>
+<td>10</td>
+<td>Premium = 10, Standard = 6, Basic = 3</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Operating Hours</strong></td>
+<td>5</td>
+<td>24/7 = 5, limited = 3</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Transfer History</strong></td>
+<td>5</td>
+<td>Bonus: min(5, successful past transfers count)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Urgency Bonus:</strong> +5 points if urgency = "critical" AND response time ≤ 20 minutes</p>
+<p><strong>Multi-Source Strategy:</strong> If no single organization can fulfill the request:<br />
+1. Iterates through ranked organizations<br />
+2. Takes maximum available units from each<br />
+3. Combines into a multi-source plan with total sourced and shortfall</p>
+<p><strong>Confidence Levels:</strong><br />
+- <strong>High:</strong> Score ≥ 80<br />
+- <strong>Medium:</strong> Score 60-79<br />
+- <strong>Low:</strong> Score &lt; 60</p>
+<p><strong>Claude AI Enhancement:</strong> Provides a decisive recommendation with scoring rationale, logistics plan, backup plan, and risk assessment.</p>
+<h4 id="tab-4-transfers">Tab 4 — Transfers</h4>
+<p>Manages inter-organization blood transfers.</p>
+<p><strong>Each transfer shows:</strong><br />
+- Source organization → Destination organization<br />
+- Blood type and units<br />
+- Urgency level<br />
+- Status: Pending → In Transit → Completed<br />
+- Request date and completion date<br />
+- Notes</p>
+<p><strong>Pre-seeded Transfers:</strong></p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Type</th>
+<th>Units</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>City Central → Apollo Hospital</td>
+<td>O-</td>
+<td>5</td>
+<td>Completed</td>
+<td></td>
+</tr>
+<tr>
+<td>AIIMS → Community Hospital</td>
+<td>AB-</td>
+<td>3</td>
+<td>In Transit</td>
+<td></td>
+</tr>
+<tr>
+<td>Red Cross → St. Mary's</td>
+<td>B+</td>
+<td>10</td>
+<td>Pending</td>
+<td></td>
+</tr>
+<tr>
+<td>LifeBlood → BloodConnect NGO</td>
+<td>A+</td>
+<td>8</td>
+<td>Completed</td>
+<td></td>
+</tr>
+<tr>
+<td>Community Hospital → Red Cross</td>
+<td>O+</td>
+<td>15</td>
+<td>Completed</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="api-endpoints-used_6">API Endpoints Used</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/organizations</code></td>
+<td>List all partner organizations</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/organizations</code></td>
+<td>Register new partner</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/organizations/:id/inventory</code></td>
+<td>Update org inventory</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/transfers</code></td>
+<td>List all transfers</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/transfers</code></td>
+<td>Create new transfer</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/transfers/:id/status</code></td>
+<td>Update transfer status</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/network/inventory</code></td>
+<td>Aggregated network-wide inventory</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/demand-forecast</code></td>
+<td>Predictive demand forecasting</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai-decision</code></td>
+<td>AI decision engine for bank selection</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-shared-features">6. Shared Features</h2>
+<p>These features are present across all dashboard pages (every page except the landing page).</p>
+<h3 id="page-loader">Page Loader</h3>
+<p>A blood-drop SVG spinner animation that appears on page load and auto-hides after 400ms (or max 1.5s timeout). Injected dynamically by <code>injectPageLoader()</code> in <code>main.js</code>.</p>
+<h3 id="sos-floating-action-button">SOS Floating Action Button</h3>
+<p>A red "SOS" button fixed to the bottom-right corner of every page (except landing and emergency pages). Links to <code>/emergency</code> for quick emergency access.</p>
+<h3 id="ai-chat-widget">AI Chat Widget</h3>
+<p>Every dashboard page has a chat widget at the bottom. Messages are sent to <code>POST /api/ai/chat</code> which routes to Claude AI (or the local fallback). Features:<br />
+- User and bot message bubbles with avatars<br />
+- Loading spinner while AI responds<br />
+- Markdown-like formatting (bold, bullets, numbered lists)<br />
+- Enter key to send</p>
+<h3 id="live-clock">Live Clock</h3>
+<p>Top-right header shows current date and time in format: "Thu, Mar 26, 10:30 AM". Updates every 30 seconds via <code>setInterval</code>.</p>
+<h3 id="toast-notifications">Toast Notifications</h3>
+<p>Slide-in notifications from the right side with 4 types:<br />
+- ✓ <strong>Success</strong> (green)<br />
+- ✕ <strong>Error</strong> (red)<br />
+- ℹ <strong>Info</strong> (blue)<br />
+- ⚠ <strong>Warning</strong> (orange)</p>
+<p>Auto-dismiss after 3.5 seconds with fade-out animation.</p>
+<h3 id="mobile-sidebar">Mobile Sidebar</h3>
+<p>Responsive sidebar with hamburger toggle button. Closes on outside click. All navigation links with emoji icons organized into 3 sections: Main, Operations, Intelligence.</p>
+<h3 id="modal-system">Modal System</h3>
+<p>Reusable modal overlays with:<br />
+- Focus trapping (first focusable element receives focus on open)<br />
+- Escape key to close<br />
+- Click outside to close<br />
+- Smooth CSS transitions</p>
+<h3 id="accessibility-features">Accessibility Features</h3>
+<ul>
+<li>Skip-to-content links on every page</li>
+<li>ARIA roles (<code>navigation</code>, <code>main</code>, <code>status</code>, <code>alert</code>)</li>
+<li>ARIA labels on interactive elements</li>
+<li>Semantic HTML5 structure</li>
+<li>Keyboard-accessible modals and forms</li>
+</ul>
+<hr />
+<h2 id="7-api-endpoints-reference">7. API Endpoints Reference</h2>
+<h3 id="core-ai-endpoints">Core AI Endpoints</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Description</th>
+<th>Rate Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/check-eligibility</code></td>
+<td>Donor eligibility screening</td>
+<td>20/min</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/match-donors</code></td>
+<td>AI-powered donor matching</td>
+<td>20/min</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/emergency-response</code></td>
+<td>Emergency SOS strategy</td>
+<td>20/min</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/inventory-analysis</code></td>
+<td>Inventory prediction &amp; alerts</td>
+<td>20/min</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/generate-report</code></td>
+<td>Generate formatted reports</td>
+<td>20/min</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/schedule-appointment</code></td>
+<td>Schedule with AI guidance</td>
+<td>20/min</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/analytics</code></td>
+<td>Full analytics + AI insights</td>
+<td>20/min</td>
+</tr>
+</tbody>
+</table>
+<h3 id="legacy-ai-endpoints-backward-compatibility">Legacy AI Endpoints (backward compatibility)</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Maps To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai/chat</code></td>
+<td>Direct Claude AI chat</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai/match</code></td>
+<td>Simple match analysis</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai/eligibility</code></td>
+<td>→ <code>/api/check-eligibility</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai/match-donors</code></td>
+<td>→ <code>/api/match-donors</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai/inventory-predict</code></td>
+<td>Inventory prediction</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai/emergency-sos</code></td>
+<td>→ <code>/api/emergency-response</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai/analytics</code></td>
+<td>AI analytics insights</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai/generate-report</code></td>
+<td>→ <code>/api/generate-report</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai/appointment-agent</code></td>
+<td>Appointment AI agent</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/analytics/dashboard</code></td>
+<td>→ <code>/api/analytics</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="crud-endpoints">CRUD Endpoints</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/donors</code></td>
+<td>List all donors</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/donors</code></td>
+<td>Create donor</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/donors/:id</code></td>
+<td>Delete donor</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/inventory</code></td>
+<td>Get stock levels</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/inventory/:type</code></td>
+<td>Update blood type units</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/inventory/history</code></td>
+<td>Transaction history</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/inventory/transaction</code></td>
+<td>Record transaction</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/emergencies</code></td>
+<td>List emergencies</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/emergencies</code></td>
+<td>Create emergency</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/emergencies/:id/status</code></td>
+<td>Update emergency status</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/emergencies/:id/resolve</code></td>
+<td>Mark as fulfilled</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/appointments</code></td>
+<td>List appointments</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/appointments</code></td>
+<td>Create appointment</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/appointments/:id/confirm</code></td>
+<td>Confirm appointment</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/appointments/:id/complete</code></td>
+<td>Mark completed</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/appointments/:id/reschedule</code></td>
+<td>Reschedule</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/appointments/:id</code></td>
+<td>Cancel appointment</td>
+</tr>
+</tbody>
+</table>
+<h3 id="network-decision-endpoints">Network &amp; Decision Endpoints</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/organizations</code></td>
+<td>List partner organizations</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/organizations/:id</code></td>
+<td>Get single organization</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/organizations</code></td>
+<td>Register new partner</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/organizations/:id/inventory</code></td>
+<td>Update org inventory</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/transfers</code></td>
+<td>List transfers</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/transfers</code></td>
+<td>Create transfer request</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/transfers/:id/status</code></td>
+<td>Update transfer status</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/network/inventory</code></td>
+<td>Aggregated network inventory</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/demand-forecast</code></td>
+<td>Predictive demand forecast</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ai-decision</code></td>
+<td>AI decision engine</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-data-models">8. Data Models</h2>
+<h3 id="donor">Donor</h3>
+<pre class="highlight"><code class="language-javascript">{
+  id: 1,
+  name: &quot;Arjun Santhosh&quot;,
+  bloodType: &quot;O+&quot;,
+  age: 28,
+  gender: &quot;Male&quot;,
+  weight: 75,
+  hemoglobin: 14.2,
+  lastDonation: &quot;2025-12-15&quot;,
+  phone: &quot;555-0101&quot;,
+  email: &quot;arjun@email.com&quot;,
+  city: &quot;Kochi&quot;,
+  state: &quot;Kerala&quot;,
+  pincode: &quot;682001&quot;,
+  conditions: [&quot;None&quot;],
+  available: true,
+  eligible: true,
+  eligibility: &quot;eligible&quot;,    // &quot;eligible&quot; | &quot;not-eligible&quot; | &quot;review&quot;
+  donations: 8,
+  registeredAt: &quot;2025-06-01T10:00:00Z&quot;
+}
+</code></pre>
+
+<h3 id="blood-inventory">Blood Inventory</h3>
+<pre class="highlight"><code class="language-javascript">{
+  &quot;A+&quot;:  { units: 45, lastUpdated: &quot;2026-03-26T...&quot; },
+  &quot;A-&quot;:  { units: 12, lastUpdated: &quot;2026-03-26T...&quot; },
+  &quot;B+&quot;:  { units: 38, lastUpdated: &quot;2026-03-26T...&quot; },
+  &quot;B-&quot;:  { units: 8,  lastUpdated: &quot;2026-03-26T...&quot; },
+  &quot;AB+&quot;: { units: 15, lastUpdated: &quot;2026-03-26T...&quot; },
+  &quot;AB-&quot;: { units: 5,  lastUpdated: &quot;2026-03-26T...&quot; },
+  &quot;O+&quot;:  { units: 52, lastUpdated: &quot;2026-03-26T...&quot; },
+  &quot;O-&quot;:  { units: 20, lastUpdated: &quot;2026-03-26T...&quot; }
+}
+</code></pre>
+
+<h3 id="emergency-request">Emergency Request</h3>
+<pre class="highlight"><code class="language-javascript">{
+  id: 1,
+  patientName: &quot;Ramesh Kumar&quot;,
+  bloodType: &quot;O-&quot;,
+  units: 5,
+  hospital: &quot;City General Hospital&quot;,
+  urgency: &quot;critical&quot;,           // &quot;critical&quot; | &quot;high&quot; | &quot;medium&quot;
+  status: &quot;searching&quot;,           // &quot;searching&quot; | &quot;donor_found&quot; | &quot;fulfilled&quot;
+  contactName: &quot;Dr. Anil Mehta&quot;,
+  contactPhone: &quot;555-9001&quot;,
+  city: &quot;Mumbai&quot;,
+  address: &quot;123 Marine Drive, Mumbai&quot;,
+  patient: &quot;Ramesh Kumar&quot;,
+  donorsContacted: 4,
+  donorsResponded: 1,
+  createdAt: &quot;2026-03-25T08:00:00Z&quot;
+}
+</code></pre>
+
+<h3 id="appointment">Appointment</h3>
+<pre class="highlight"><code class="language-javascript">{
+  id: 1,
+  donorName: &quot;Arjun Santhosh&quot;,
+  donorId: 1,
+  date: &quot;2026-04-01&quot;,
+  time: &quot;09:00&quot;,
+  center: &quot;City Blood Bank&quot;,
+  donationType: &quot;whole_blood&quot;,   // &quot;whole_blood&quot; | &quot;platelets&quot; | &quot;plasma&quot;
+  status: &quot;confirmed&quot;,           // &quot;pending&quot; | &quot;confirmed&quot; | &quot;completed&quot; | &quot;cancelled&quot;
+  notes: &quot;&quot;,
+  createdAt: &quot;2026-03-20T10:00:00Z&quot;
+}
+</code></pre>
+
+<h3 id="organization">Organization</h3>
+<pre class="highlight"><code class="language-javascript">{
+  id: 1,
+  name: &quot;City Central Blood Bank&quot;,
+  type: &quot;blood_bank&quot;,            // &quot;blood_bank&quot; | &quot;hospital&quot; | &quot;private_org&quot;
+  city: &quot;Mumbai&quot;,
+  state: &quot;Maharashtra&quot;,
+  address: &quot;45 Marine Drive, Mumbai&quot;,
+  phone: &quot;022-2200-1001&quot;,
+  email: &quot;admin@citybloodbank.org&quot;,
+  lat: 18.9220,
+  lng: 72.8347,
+  inventory: { &quot;A+&quot;: 60, &quot;A-&quot;: 15, &quot;B+&quot;: 45, ... },
+  fulfillmentRate: 94,
+  avgResponseMin: 22,
+  specializations: [&quot;Whole Blood&quot;, &quot;Platelets&quot;, &quot;Plasma&quot;],
+  operatingHours: &quot;24/7&quot;,
+  partnership: &quot;premium&quot;,        // &quot;premium&quot; | &quot;standard&quot; | &quot;basic&quot;
+  joinedAt: &quot;2024-01-15T00:00:00Z&quot;
+}
+</code></pre>
+
+<h3 id="transfer-request">Transfer Request</h3>
+<pre class="highlight"><code class="language-javascript">{
+  id: 1,
+  fromOrgId: 1,
+  toOrgId: 3,
+  bloodType: &quot;O-&quot;,
+  units: 5,
+  urgency: &quot;high&quot;,               // &quot;critical&quot; | &quot;high&quot; | &quot;medium&quot; | &quot;low&quot;
+  status: &quot;completed&quot;,           // &quot;pending&quot; | &quot;in_transit&quot; | &quot;completed&quot;
+  requestedAt: &quot;2026-03-20T08:00:00Z&quot;,
+  completedAt: &quot;2026-03-20T10:30:00Z&quot;,
+  notes: &quot;Emergency surgery requirement&quot;
+}
+</code></pre>
+
+<h3 id="inventory-history-record">Inventory History Record</h3>
+<pre class="highlight"><code class="language-javascript">{
+  id: 1,
+  date: &quot;2026-03-20T09:00:00Z&quot;,
+  bloodType: &quot;O+&quot;,
+  unitsAdded: 15,
+  unitsUsed: 0,
+  currentStock: 52,
+  bloodBank: &quot;City Central Blood Bank&quot;,
+  notes: &quot;Regular collection drive&quot;
+}
+</code></pre>
+
+<hr />
+<h2 id="9-ai-integration">9. AI Integration</h2>
+<h3 id="claude-ai-connection">Claude AI Connection</h3>
+<p>The platform uses <code>askClaude()</code> as the central AI function:</p>
+<pre class="highlight"><code class="language-javascript">async function askClaude(prompt, systemMsg) {
+    // 1. Check if API key is configured
+    if (!apiKey || apiKey === 'your_anthropic_api_key_here') {
+        return generateLocalAIResponse(prompt);  // Use fallback
+    }
+
+    // 2. Call Claude API
+    const message = await client.messages.create({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1500,
+        system: systemMsg || defaultSystemPrompt,
+        messages: [{ role: 'user', content: prompt }]
+    });
+
+    return message.content[0].text;
+}
+</code></pre>
+
+<h3 id="system-prompt">System Prompt</h3>
+<blockquote>
+<p>"You are Red Life Line AI — an expert assistant for blood bank management. Provide concise, medically accurate, helpful responses about blood donation, compatibility, inventory management, and emergency protocols. Use short paragraphs and bullet points when appropriate."</p>
+</blockquote>
+<h3 id="local-fallback-generatelocalairesponse">Local Fallback (generateLocalAIResponse)</h3>
+<p>When the Claude API key is not configured or the API call fails, the system falls back to a keyword-based response generator that provides medically accurate information for:</p>
+<table>
+<thead>
+<tr>
+<th>Keyword Triggers</th>
+<th>Response Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eligib</code>, <code>donate</code>, <code>donation</code></td>
+<td>Blood Donation Eligibility Assessment</td>
+</tr>
+<tr>
+<td><code>match</code>, <code>compatibility</code>, <code>compatible</code></td>
+<td>Blood Type Compatibility &amp; Donor Ranking</td>
+</tr>
+<tr>
+<td><code>emergency</code>, <code>sos</code>, <code>urgent</code>, <code>critical</code></td>
+<td>Emergency Blood Request Protocol</td>
+</tr>
+<tr>
+<td><code>inventory</code>, <code>stock</code>, <code>supply</code>, <code>shortage</code></td>
+<td>Inventory Analysis &amp; Predictions</td>
+</tr>
+<tr>
+<td><code>report</code>, <code>summary</code>, <code>monthly</code></td>
+<td>Blood Bank Operations Report</td>
+</tr>
+<tr>
+<td><code>appointment</code>, <code>schedule</code>, <code>booking</code></td>
+<td>Appointment Scheduling Guidance</td>
+</tr>
+<tr>
+<td><code>analytic</code>, <code>insight</code>, <code>trend</code></td>
+<td>AI-Generated Analytics Insights</td>
+</tr>
+<tr>
+<td>(default)</td>
+<td>General assistant capabilities overview</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rate-limiting">Rate Limiting</h3>
+<p>AI endpoints are protected with a stricter rate limiter:<br />
+- <strong>AI Limit:</strong> 20 requests per 1-minute window<br />
+- <strong>Global Limit:</strong> 300 requests per 15-minute window<br />
+- Applied to all <code>/api/ai/*</code>, <code>/api/check-eligibility</code>, <code>/api/match-donors</code>, <code>/api/emergency-response</code>, <code>/api/inventory-analysis</code>, <code>/api/generate-report</code>, <code>/api/schedule-appointment</code>, <code>/api/analytics</code></p>
+<hr />
+<h2 id="10-setup-installation">10. Setup &amp; Installation</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Node.js ≥ 18.0.0</li>
+<li>npm ≥ 9.0.0</li>
+<li>(Optional) Anthropic API key for Claude AI</li>
+</ul>
+<h3 id="installation-steps">Installation Steps</h3>
+<pre class="highlight"><code class="language-bash"># 1. Clone the repository
+git clone https://github.com/ServerusSnape/Blood-bank.git
+cd Blood-bank
+
+# 2. Install dependencies
+npm install
+
+# 3. Create environment file
+cp .env.example .env
+
+# 4. (Optional) Add your Anthropic API key to .env
+# ANTHROPIC_API_KEY=sk-ant-...
+
+# 5. Start the server
+npm start
+
+# 6. Open in browser
+# http://localhost:3000
+</code></pre>
+
+<h3 id="environment-variables">Environment Variables</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORT</code></td>
+<td><code>3000</code></td>
+<td>Server port</td>
+</tr>
+<tr>
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td><code>your_anthropic_api_key_here</code></td>
+<td>Claude AI API key (optional — falls back to local AI)</td>
+</tr>
+<tr>
+<td><code>CORS_ORIGIN</code></td>
+<td><code>*</code></td>
+<td>Allowed CORS origins</td>
+</tr>
+<tr>
+<td><code>NODE_ENV</code></td>
+<td><code>development</code></td>
+<td>Environment mode</td>
+</tr>
+</tbody>
+</table>
+<h3 id="running-in-production">Running in Production</h3>
+<pre class="highlight"><code class="language-bash">NODE_ENV=production npm start
+</code></pre>
+
+<p>This enables:<br />
+- Combined morgan logging format<br />
+- 1-day static file caching<br />
+- Clean error messages (no stack traces)</p>
+<hr />
+<h2 id="license">License</h2>
+<p>© 2026 Red Life Line. All rights reserved.</p>
+<p><strong>Built with ❤️ by Arjun Santhosh</strong><br />
+<strong>Powered by Claude AI</strong></p>
+    </div>
+</body>
+</html>
