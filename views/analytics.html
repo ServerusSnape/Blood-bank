@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics &amp; Insights — Red Life Line</title>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/analytics.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation menu">☰</button>
+
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+        <div class="sidebar-brand">
+            <div class="logo-icon">🩸</div>
+            <div><h1>Red Life Line</h1><span>AI Platform</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="/" class="nav-link"><span class="icon">📊</span> Dashboard</a>
+                <a href="/donor" class="nav-link"><span class="icon">👥</span> Donors</a>
+                <a href="/inventory" class="nav-link"><span class="icon">🩸</span> Inventory</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="/emergency" class="nav-link"><span class="icon">🚨</span> Emergency</a>
+                <a href="/matching" class="nav-link"><span class="icon">🔗</span> AI Matching</a>
+                <a href="/appointment" class="nav-link"><span class="icon">📅</span> Appointments</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Intelligence</div>
+                <a href="/analytics" class="nav-link active"><span class="icon">📈</span> Analytics</a>
+                <a href="/network" class="nav-link"><span class="icon">🏥</span> Network</a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="ai-badge"><div class="pulse"></div>Claude AI Connected</div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" role="main">
+        <header class="top-header">
+            <div class="page-title"><span class="icon">📈</span> Analytics &amp; Insights</div>
+            <div class="header-actions">
+                <div class="analytics-header-badge">
+                    <span class="an-badge-dot"></span> INTELLIGENCE HUB
+                </div>
+                <div class="header-time" id="live-clock"></div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- ══════ Key Metrics Row ══════ -->
+            <div class="stats-grid an-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">👥</div>
+                    <div class="stat-value" id="an-total-donors">—</div>
+                    <div class="stat-label">Total Donors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">📋</div>
+                    <div class="stat-value" id="an-donations-month">—</div>
+                    <div class="stat-label">Donations This Month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">🚨</div>
+                    <div class="stat-value" id="an-emergency-fulfilled">—</div>
+                    <div class="stat-label">Emergencies Fulfilled</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">⏱</div>
+                    <div class="stat-value" id="an-avg-response">—</div>
+                    <div class="stat-label">Avg Response (min)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">🩸</div>
+                    <div class="stat-value" id="an-most-needed">—</div>
+                    <div class="stat-label">Most Needed Group</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon pink">❤️</div>
+                    <div class="stat-value" id="an-lives-saved">—</div>
+                    <div class="stat-label">Lives Saved</div>
+                </div>
+            </div>
+
+            <!-- ══════ AI Analytics Agent Panel ══════ -->
+            <div class="card an-ai-agent-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        AI Analytics Agent — Powered by Claude
+                    </div>
+                    <button class="btn btn-primary btn-sm" id="run-ai-btn" onclick="runAIAnalyticsAgent()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Generate Insights
+                    </button>
+                </div>
+                <div class="an-ai-body" id="an-ai-body">
+                    <div class="an-ai-placeholder">
+                        <div class="an-ai-icon-wrap">
+                            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linecap="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 8h2m4 0h4M7 12h10" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <h3>AI-Powered Analytics Engine</h3>
+                        <p>Click <strong>Generate Insights</strong> and our AI will analyze all data to provide:</p>
+                        <div class="an-ai-features">
+                            <div class="an-ai-feature"><span>📊</span> Data-Driven Insights</div>
+                            <div class="an-ai-feature"><span>🔮</span> Shortage Predictions</div>
+                            <div class="an-ai-feature"><span>💡</span> Smart Recommendations</div>
+                            <div class="an-ai-feature"><span>📈</span> Trend Analysis</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════ AI Insight Cards (populated by JS) ══════ -->
+            <div class="an-insight-sections" id="an-insight-sections" style="display:none">
+                <div class="an-section-row">
+                    <div class="an-section-block" id="insights-block">
+                        <div class="an-section-header"><span class="an-sh-icon insights">📊</span> Insights</div>
+                        <div class="an-cards-container" id="insights-cards"></div>
+                    </div>
+                    <div class="an-section-block" id="predictions-block">
+                        <div class="an-section-header"><span class="an-sh-icon predictions">🔮</span> Predictions</div>
+                        <div class="an-cards-container" id="predictions-cards"></div>
+                    </div>
+                </div>
+                <div class="an-section-row">
+                    <div class="an-section-block" id="recommendations-block">
+                        <div class="an-section-header"><span class="an-sh-icon recommendations">💡</span> Recommendations</div>
+                        <div class="an-cards-container" id="recommendations-cards"></div>
+                    </div>
+                    <div class="an-section-block" id="trends-block">
+                        <div class="an-section-header"><span class="an-sh-icon trends">📈</span> Trends</div>
+                        <div class="an-cards-container" id="trends-cards"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════ Charts Section ══════ -->
+            <div class="section-label" style="margin-top:32px">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    Visual Analytics
+                </h2>
+                <span class="badge info">6 Chart Types</span>
+            </div>
+
+            <!-- Charts Row 1: Line + Bar -->
+            <div class="charts-grid charts-grid-2">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <div class="card-title">📈 Donation Trends — Last 6 Months</div>
+                    </div>
+                    <div class="chart-wrapper"><canvas id="lineChart"></canvas></div>
+                </div>
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <div class="card-title">📊 Donations by Blood Group</div>
+                    </div>
+                    <div class="chart-wrapper"><canvas id="barChart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Charts Row 2: Pie + Doughnut -->
+            <div class="charts-grid charts-grid-2" style="margin-top:20px">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <div class="card-title">🥧 Donor Age Distribution</div>
+                    </div>
+                    <div class="chart-wrapper chart-wrapper-centered"><canvas id="pieChart"></canvas></div>
+                </div>
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <div class="card-title">🎯 Emergency Fulfillment Rate</div>
+                    </div>
+                    <div class="chart-wrapper chart-wrapper-centered"><canvas id="doughnutChart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Charts Row 3: Area + City Bar -->
+            <div class="charts-grid charts-grid-2" style="margin-top:20px">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <div class="card-title">📉 Inventory Levels Over Time</div>
+                    </div>
+                    <div class="chart-wrapper"><canvas id="areaChart"></canvas></div>
+                </div>
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <div class="card-title">🏙️ Top 5 Cities by Donations</div>
+                    </div>
+                    <div class="chart-wrapper"><canvas id="cityBarChart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- ══════ Donor Leaderboard ══════ -->
+            <div class="section-label" style="margin-top:36px">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    Donor Leaderboard
+                </h2>
+                <span class="badge success">Top 10 Contributors</span>
+            </div>
+            <div class="card" style="margin-top:14px">
+                <div class="table-container">
+                    <table id="leaderboard-table" class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th style="width:60px">Rank</th>
+                                <th>Donor Name</th>
+                                <th>Blood Group</th>
+                                <th>City</th>
+                                <th style="width:120px">Total Donations</th>
+                                <th style="width:120px">Badge</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ══════ Reports Section ══════ -->
+            <div class="section-label" style="margin-top:36px">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    AI-Generated Reports
+                </h2>
+                <span class="badge warning">Claude AI Powered</span>
+            </div>
+            <div class="reports-grid">
+                <div class="report-card" id="report-monthly">
+                    <div class="report-icon">📋</div>
+                    <div class="report-info">
+                        <h3>Monthly Donation Report</h3>
+                        <p>Complete analysis of donation activity, trends, and performance metrics for this month.</p>
+                    </div>
+                    <button class="btn btn-primary report-gen-btn" onclick="generateReport('monthly')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Generate with AI
+                    </button>
+                </div>
+                <div class="report-card" id="report-inventory">
+                    <div class="report-icon">🩸</div>
+                    <div class="report-info">
+                        <h3>Inventory Status Report</h3>
+                        <p>Current stock levels, critical alerts, expiry risks, and restocking recommendations.</p>
+                    </div>
+                    <button class="btn btn-primary report-gen-btn" onclick="generateReport('inventory')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Generate with AI
+                    </button>
+                </div>
+                <div class="report-card" id="report-emergency">
+                    <div class="report-icon">🚨</div>
+                    <div class="report-info">
+                        <h3>Emergency Response Report</h3>
+                        <p>Response times, fulfillment rates, resource utilization, and process improvements.</p>
+                    </div>
+                    <button class="btn btn-primary report-gen-btn" onclick="generateReport('emergency')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Generate with AI
+                    </button>
+                </div>
+                <div class="report-card" id="report-donor">
+                    <div class="report-icon">👥</div>
+                    <div class="report-info">
+                        <h3>Donor Activity Report</h3>
+                        <p>Donor demographics, top contributors, retention insights, and growth strategies.</p>
+                    </div>
+                    <button class="btn btn-primary report-gen-btn" onclick="generateReport('donor')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Generate with AI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Report Display -->
+            <div class="card an-report-display" id="report-display" style="display:none; margin-top:22px">
+                <div class="card-header">
+                    <div class="card-title" id="report-display-title">📄 Generated Report</div>
+                    <div style="display:flex;gap:8px">
+                        <button class="btn btn-sm btn-secondary" onclick="downloadReport()">📥 Download</button>
+                        <button class="btn btn-sm btn-secondary" onclick="document.getElementById('report-display').style.display='none'">✕ Close</button>
+                    </div>
+                </div>
+                <div class="report-content" id="report-content"></div>
+            </div>
+
+            <!-- ══════ AI Chat ══════ -->
+            <div class="ai-chat-box" style="margin-top:32px">
+                <div class="ai-chat-header"><div class="ai-dot"></div>🤖 Analytics AI Assistant</div>
+                <div class="ai-chat-messages" id="ai-messages">
+                    <div class="ai-message bot"><div class="avatar">🤖</div><div class="bubble">I'm your Analytics AI Assistant. I can provide deep insights, trend predictions, strategic recommendations, and answer any questions about your blood bank data. What would you like to know?</div></div>
+                </div>
+                <div class="ai-chat-input">
+                    <input type="text" id="ai-input" placeholder="e.g. What trends should we watch for next month?" onkeydown="handleAIChatKey(event)">
+                    <button onclick="sendAIMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/analytics.js"></script>
+</body>
+</html>

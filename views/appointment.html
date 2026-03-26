@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments — Red Life Line</title>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/appointment.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation menu">☰</button>
+
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+        <div class="sidebar-brand">
+            <div class="logo-icon">🩸</div>
+            <div><h1>Red Life Line</h1><span>AI Platform</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="/" class="nav-link"><span class="icon">📊</span> Dashboard</a>
+                <a href="/donor" class="nav-link"><span class="icon">👥</span> Donors</a>
+                <a href="/inventory" class="nav-link"><span class="icon">🩸</span> Inventory</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="/emergency" class="nav-link"><span class="icon">🚨</span> Emergency</a>
+                <a href="/matching" class="nav-link"><span class="icon">🔗</span> AI Matching</a>
+                <a href="/appointment" class="nav-link active"><span class="icon">📅</span> Appointments</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Intelligence</div>
+                <a href="/analytics" class="nav-link"><span class="icon">📈</span> Analytics</a>
+                <a href="/network" class="nav-link"><span class="icon">🏥</span> Network</a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="ai-badge"><div class="pulse"></div>Claude AI Connected</div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" role="main">
+        <header class="top-header">
+            <div class="page-title"><span class="icon">📅</span> Appointment Scheduling</div>
+            <div class="header-actions">
+                <div class="appt-header-badge">
+                    <span class="appt-badge-dot"></span> SCHEDULING SYSTEM
+                </div>
+                <div class="header-time" id="live-clock"></div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- ══════ Stats Row ══════ -->
+            <div class="stats-grid appt-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">📅</div>
+                    <div class="stat-value" id="appt-total">—</div>
+                    <div class="stat-label">Total Appointments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div class="stat-value" id="appt-confirmed">—</div>
+                    <div class="stat-label">Confirmed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">⏳</div>
+                    <div class="stat-value" id="appt-pending">—</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">✅</div>
+                    <div class="stat-value" id="appt-completed">—</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </div>
+
+            <!-- ══════ Main Layout: Form + AI Agent ══════ -->
+            <div class="appt-main-layout">
+
+                <!-- LEFT: Schedule Donation Form -->
+                <div class="card appt-form-card">
+                    <div class="card-header appt-form-header">
+                        <div class="card-title">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            Schedule Donation Appointment
+                        </div>
+                        <span class="appt-form-subtitle">Book your next life-saving donation</span>
+                    </div>
+                    <form id="appt-form" onsubmit="submitAppointmentForm(event)">
+                        <div class="appt-form-body">
+
+                            <!-- Donor Selection -->
+                            <div class="appt-section-title">
+                                <span class="appt-section-icon">👤</span> Donor Information
+                            </div>
+                            <div class="form-group">
+                                <label>Donor Name <span class="req">*</span></label>
+                                <select name="donorId" class="form-control" required id="donor-select" onchange="onDonorSelect()">
+                                    <option value="">Select Registered Donor</option>
+                                </select>
+                            </div>
+                            <div class="donor-profile-mini" id="donor-profile-mini" style="display:none">
+                                <div class="dpm-avatar" id="dpm-avatar">O+</div>
+                                <div class="dpm-info">
+                                    <div class="dpm-name" id="dpm-name">—</div>
+                                    <div class="dpm-meta" id="dpm-meta">—</div>
+                                </div>
+                                <div class="dpm-eligibility" id="dpm-eligibility">—</div>
+                            </div>
+
+                            <!-- Center Selection -->
+                            <div class="appt-section-title" style="margin-top:18px">
+                                <span class="appt-section-icon">🏥</span> Blood Bank / Donation Camp
+                            </div>
+                            <div class="form-group">
+                                <label>Select Center <span class="req">*</span></label>
+                                <select name="center" class="form-control" required>
+                                    <option value="">Choose a blood bank</option>
+                                    <option value="City Blood Bank">🏥 City Blood Bank — Main Branch</option>
+                                    <option value="Red Cross Center">🏥 Red Cross Center — Central</option>
+                                    <option value="Community Hospital">🏥 Community Hospital — Blood Wing</option>
+                                    <option value="Apollo Hospital Blood Bank">🏥 Apollo Hospital Blood Bank</option>
+                                    <option value="AIIMS Blood Bank">🏥 AIIMS Blood Bank</option>
+                                    <option value="Rotary Blood Bank">🏥 Rotary Blood Bank</option>
+                                </select>
+                            </div>
+
+                            <!-- Date & Time -->
+                            <div class="appt-section-title" style="margin-top:18px">
+                                <span class="appt-section-icon">📅</span> Date &amp; Time
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Date <span class="req">*</span></label>
+                                <input type="date" name="date" class="form-control" required id="appt-date">
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Time Slot <span class="req">*</span></label>
+                                <div class="time-slot-grid">
+                                    <label class="time-slot-option">
+                                        <input type="radio" name="time" value="09:00" required>
+                                        <div class="time-slot-card">
+                                            <div class="ts-icon">🌅</div>
+                                            <div class="ts-time">9:00 AM</div>
+                                            <div class="ts-period">Morning</div>
+                                        </div>
+                                    </label>
+                                    <label class="time-slot-option">
+                                        <input type="radio" name="time" value="11:00">
+                                        <div class="time-slot-card">
+                                            <div class="ts-icon">☀️</div>
+                                            <div class="ts-time">11:00 AM</div>
+                                            <div class="ts-period">Late Morning</div>
+                                        </div>
+                                    </label>
+                                    <label class="time-slot-option">
+                                        <input type="radio" name="time" value="13:00">
+                                        <div class="time-slot-card">
+                                            <div class="ts-icon">🌤</div>
+                                            <div class="ts-time">1:00 PM</div>
+                                            <div class="ts-period">Afternoon</div>
+                                        </div>
+                                    </label>
+                                    <label class="time-slot-option">
+                                        <input type="radio" name="time" value="15:00">
+                                        <div class="time-slot-card">
+                                            <div class="ts-icon">🌇</div>
+                                            <div class="ts-time">3:00 PM</div>
+                                            <div class="ts-period">Late Afternoon</div>
+                                        </div>
+                                    </label>
+                                    <label class="time-slot-option">
+                                        <input type="radio" name="time" value="17:00">
+                                        <div class="time-slot-card">
+                                            <div class="ts-icon">🌆</div>
+                                            <div class="ts-time">5:00 PM</div>
+                                            <div class="ts-period">Evening</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Donation Type -->
+                            <div class="appt-section-title" style="margin-top:18px">
+                                <span class="appt-section-icon">🩸</span> Donation Type
+                            </div>
+                            <div class="donation-type-grid">
+                                <label class="donation-type-option">
+                                    <input type="radio" name="donationType" value="whole_blood" required checked>
+                                    <div class="donation-type-card">
+                                        <div class="dt-icon">🩸</div>
+                                        <div class="dt-name">Whole Blood</div>
+                                        <div class="dt-desc">Standard donation ~450ml</div>
+                                        <div class="dt-time">⏱ ~15 minutes</div>
+                                    </div>
+                                </label>
+                                <label class="donation-type-option">
+                                    <input type="radio" name="donationType" value="platelets">
+                                    <div class="donation-type-card">
+                                        <div class="dt-icon">🔬</div>
+                                        <div class="dt-name">Platelets</div>
+                                        <div class="dt-desc">Apheresis collection</div>
+                                        <div class="dt-time">⏱ ~90 minutes</div>
+                                    </div>
+                                </label>
+                                <label class="donation-type-option">
+                                    <input type="radio" name="donationType" value="plasma">
+                                    <div class="donation-type-card">
+                                        <div class="dt-icon">💛</div>
+                                        <div class="dt-name">Plasma</div>
+                                        <div class="dt-desc">Plasma apheresis</div>
+                                        <div class="dt-time">⏱ ~45 minutes</div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Notes -->
+                            <div class="appt-section-title" style="margin-top:18px">
+                                <span class="appt-section-icon">📝</span> Special Notes
+                            </div>
+                            <div class="form-group">
+                                <textarea name="notes" class="form-control" rows="2" placeholder="Any special requirements or notes for the blood bank..."></textarea>
+                            </div>
+
+                            <!-- Submit -->
+                            <button type="submit" class="appt-submit-btn" id="appt-submit-btn">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                SCHEDULE APPOINTMENT
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RIGHT: AI Appointment Agent -->
+                <div class="card appt-ai-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            AI Appointment Agent
+                        </div>
+                        <span class="badge info" id="ai-appt-status">Awaiting Booking</span>
+                    </div>
+                    <div class="appt-ai-body" id="appt-ai-body">
+                        <div class="appt-ai-placeholder">
+                            <div class="appt-ai-icon-wrap">
+                                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linecap="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                            </div>
+                            <h3>AI Scheduling Assistant</h3>
+                            <p>Schedule an appointment and the AI will:</p>
+                            <ul>
+                                <li>📋 Check donor eligibility (90-day rule)</li>
+                                <li>⏰ Suggest best available time slots</li>
+                                <li>✉️ Generate confirmation message preview</li>
+                                <li>🏥 Recommend nearest blood bank</li>
+                                <li>📝 Provide pre-donation instructions</li>
+                                <li>🩹 Generate post-donation care guide</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════ Pre-Donation Checklist ══════ -->
+            <div class="card appt-checklist-card" id="checklist-card" style="display:none; margin-top:28px">
+                <div class="card-header">
+                    <div class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        Pre-Donation Checklist
+                    </div>
+                    <span class="badge info" id="checklist-type-badge">Whole Blood</span>
+                </div>
+                <div class="appt-checklist-body" id="checklist-body">
+                </div>
+            </div>
+
+            <!-- ══════ Post-Donation Care ══════ -->
+            <div class="card" id="postcare-card" style="display:none; margin-top:28px">
+                <div class="card-header">
+                    <div class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        Post-Donation Care &amp; Next Donation
+                    </div>
+                </div>
+                <div class="postcare-body" id="postcare-body">
+                </div>
+            </div>
+
+            <!-- ══════ Calendar / Upcoming Appointments ══════ -->
+            <div class="section-label" style="margin-top:32px">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Appointment Calendar
+                </h2>
+                <div class="calendar-nav">
+                    <button class="btn btn-sm btn-secondary" onclick="changeMonth(-1)">← Prev</button>
+                    <span class="calendar-month-label" id="calendar-month-label">April 2026</span>
+                    <button class="btn btn-sm btn-secondary" onclick="changeMonth(1)">Next →</button>
+                </div>
+            </div>
+            <div class="appt-calendar-wrap">
+                <div class="appt-calendar" id="appt-calendar"></div>
+            </div>
+
+            <!-- ══════ Appointments List ══════ -->
+            <div class="section-label" style="margin-top:32px">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    All Appointments
+                </h2>
+                <div class="table-filters">
+                    <select id="appt-status-filter" class="form-control filter-select" onchange="filterAppointments()">
+                        <option value="">All Statuses</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+            </div>
+            <div class="appt-cards-grid" id="appt-cards-grid">
+            </div>
+
+            <!-- ══════ AI Chat ══════ -->
+            <div class="ai-chat-box" style="margin-top:32px">
+                <div class="ai-chat-header"><div class="ai-dot"></div>🤖 Scheduling AI Assistant</div>
+                <div class="ai-chat-messages" id="ai-messages">
+                    <div class="ai-message bot"><div class="avatar">🤖</div><div class="bubble">I'm your Scheduling AI Assistant. I can help with appointment scheduling, donor eligibility questions, pre-donation preparation, and post-donation care. How can I assist?</div></div>
+                </div>
+                <div class="ai-chat-input">
+                    <input type="text" id="ai-input" placeholder="e.g. When can a donor donate again after a platelet donation?" onkeydown="handleAIChatKey(event)">
+                    <button onclick="sendAIMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ══════ Reschedule Modal ══════ -->
+    <div class="modal-overlay" id="reschedule-modal">
+        <div class="modal" style="max-width:440px">
+            <div class="modal-header">
+                <h3>📅 Reschedule Appointment</h3>
+                <button class="modal-close" onclick="closeModal('reschedule-modal')">✕</button>
+            </div>
+            <form id="reschedule-form" onsubmit="submitReschedule(event)">
+                <div class="modal-body">
+                    <input type="hidden" name="appointmentId" id="reschedule-id">
+                    <div class="form-group">
+                        <label>New Date <span class="req">*</span></label>
+                        <input type="date" name="date" class="form-control" required id="reschedule-date">
+                    </div>
+                    <div class="form-group">
+                        <label>New Time Slot <span class="req">*</span></label>
+                        <select name="time" class="form-control" required>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('reschedule-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Reschedule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/appointment.js"></script>
+</body>
+</html>

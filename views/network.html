@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network & Integration — Red Life Line</title>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/network.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation menu">☰</button>
+
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+        <div class="sidebar-brand">
+            <div class="logo-icon">🩸</div>
+            <div><h1>Red Life Line</h1><span>AI Platform</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="/" class="nav-link"><span class="icon">📊</span> Dashboard</a>
+                <a href="/donor" class="nav-link"><span class="icon">👥</span> Donors</a>
+                <a href="/inventory" class="nav-link"><span class="icon">🩸</span> Inventory</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="/emergency" class="nav-link"><span class="icon">🚨</span> Emergency</a>
+                <a href="/matching" class="nav-link"><span class="icon">🔗</span> AI Matching</a>
+                <a href="/appointment" class="nav-link"><span class="icon">📅</span> Appointments</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Intelligence</div>
+                <a href="/analytics" class="nav-link"><span class="icon">📈</span> Analytics</a>
+                <a href="/network" class="nav-link active"><span class="icon">🏥</span> Network</a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="ai-badge"><div class="pulse"></div>Claude AI Connected</div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" role="main">
+        <header class="top-header">
+            <div class="page-title"><span class="icon">🏥</span> Network & AI Decision Engine</div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="openTransferModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                    Request Transfer
+                </button>
+                <div class="header-time" id="live-clock"></div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- ══════ Stats Row ══════ -->
+            <div class="stats-grid stats-grid-4">
+                <div class="stat-card">
+                    <div class="stat-icon blue">🏥</div>
+                    <div class="stat-value" id="org-count">—</div>
+                    <div class="stat-label">Partner Organizations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">🩸</div>
+                    <div class="stat-value" id="network-units">—</div>
+                    <div class="stat-label">Network Blood Units</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">🔄</div>
+                    <div class="stat-value" id="transfer-count">—</div>
+                    <div class="stat-label">Active Transfers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">⚡</div>
+                    <div class="stat-value" id="avg-response">—</div>
+                    <div class="stat-label">Avg Response (min)</div>
+                </div>
+            </div>
+
+            <!-- ══════ Tab Navigation ══════ -->
+            <div class="tab-bar">
+                <button class="tab-btn active" data-tab="partners" onclick="switchTab('partners')">🏥 Partners</button>
+                <button class="tab-btn" data-tab="forecast" onclick="switchTab('forecast')">📉 Demand Forecast</button>
+                <button class="tab-btn" data-tab="decision" onclick="switchTab('decision')">🤖 AI Decision Engine</button>
+                <button class="tab-btn" data-tab="transfers" onclick="switchTab('transfers')">🔄 Transfers</button>
+            </div>
+
+            <!-- ════════════════════════════════════════════ -->
+            <!-- TAB 1: PARTNER ORGANIZATIONS -->
+            <!-- ════════════════════════════════════════════ -->
+            <div class="tab-content active" id="tab-partners">
+                <div class="section-header">
+                    <h2>Partner Network</h2>
+                    <div class="filter-bar">
+                        <select id="org-filter-type" onchange="filterOrgs()">
+                            <option value="all">All Types</option>
+                            <option value="hospital">Hospitals</option>
+                            <option value="blood_bank">Blood Banks</option>
+                            <option value="private_org">Private Orgs</option>
+                        </select>
+                        <select id="org-filter-tier" onchange="filterOrgs()">
+                            <option value="all">All Tiers</option>
+                            <option value="premium">Premium</option>
+                            <option value="standard">Standard</option>
+                            <option value="basic">Basic</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Network Inventory Chart -->
+                <div class="card chart-card">
+                    <h3>📊 Network-Wide Blood Inventory</h3>
+                    <canvas id="networkInventoryChart" height="280"></canvas>
+                </div>
+
+                <!-- Partner Cards Grid -->
+                <div class="org-grid" id="org-grid">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- ════════════════════════════════════════════ -->
+            <!-- TAB 2: DEMAND FORECAST -->
+            <!-- ════════════════════════════════════════════ -->
+            <div class="tab-content" id="tab-forecast">
+                <div class="section-header">
+                    <h2>📉 Predictive Analytics & Demand Forecasting</h2>
+                    <div class="filter-bar">
+                        <select id="forecast-blood-type" onchange="runForecast()">
+                            <option value="">All Blood Types</option>
+                            <option value="A+">A+</option><option value="A-">A-</option>
+                            <option value="B+">B+</option><option value="B-">B-</option>
+                            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                            <option value="O+">O+</option><option value="O-">O-</option>
+                        </select>
+                        <select id="forecast-days" onchange="runForecast()">
+                            <option value="7">7 Days</option>
+                            <option value="14">14 Days</option>
+                            <option value="30">30 Days</option>
+                        </select>
+                        <button class="btn btn-primary btn-sm" onclick="runForecast()">🔮 Generate Forecast</button>
+                    </div>
+                </div>
+
+                <!-- Risk Overview Cards -->
+                <div class="risk-cards" id="risk-cards">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <!-- Forecast Chart -->
+                <div class="card chart-card">
+                    <h3>📈 Stock Projection Timeline</h3>
+                    <canvas id="forecastChart" height="300"></canvas>
+                </div>
+
+                <!-- Forecast Table -->
+                <div class="card">
+                    <h3>📋 Detailed Forecast Breakdown</h3>
+                    <div class="table-responsive">
+                        <table class="data-table" id="forecast-table">
+                            <thead>
+                                <tr>
+                                    <th>Blood Type</th>
+                                    <th>Current Stock</th>
+                                    <th>Daily Demand</th>
+                                    <th>Days to Shortage</th>
+                                    <th>Restock Needed</th>
+                                    <th>Network Available</th>
+                                    <th>Risk Level</th>
+                                </tr>
+                            </thead>
+                            <tbody id="forecast-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- AI Forecast Analysis -->
+                <div class="card ai-card">
+                    <div class="ai-card-header">
+                        <span class="ai-icon">🤖</span>
+                        <h3>AI Forecast Analysis</h3>
+                        <div class="ai-thinking" id="forecast-thinking" style="display:none;">
+                            <div class="dot-pulse"><span></span><span></span><span></span></div>
+                            Analyzing patterns...
+                        </div>
+                    </div>
+                    <div class="ai-response" id="forecast-ai-response">
+                        <p class="placeholder-text">Click "Generate Forecast" to get AI-powered demand predictions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ════════════════════════════════════════════ -->
+            <!-- TAB 3: AI DECISION ENGINE -->
+            <!-- ════════════════════════════════════════════ -->
+            <div class="tab-content" id="tab-decision">
+                <div class="section-header">
+                    <h2>🤖 AI Decision Engine — Smart Blood Bank Selection</h2>
+                </div>
+
+                <!-- Decision Input Form -->
+                <div class="card decision-form-card">
+                    <h3>🎯 Find the Best Blood Source</h3>
+                    <p class="form-desc">Our AI engine scores every partner on <strong>stock, proximity, response time, fulfillment rate & partnership tier</strong> to recommend the optimal source.</p>
+                    <form id="decision-form" onsubmit="runDecisionEngine(event)">
+                        <div class="form-grid form-grid-3">
+                            <div class="form-group">
+                                <label>Blood Type Required *</label>
+                                <select id="dec-blood-type" required>
+                                    <option value="">Select</option>
+                                    <option value="A+">A+</option><option value="A-">A-</option>
+                                    <option value="B+">B+</option><option value="B-">B-</option>
+                                    <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                                    <option value="O+">O+</option><option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Units Needed *</label>
+                                <input type="number" id="dec-units" min="1" max="50" value="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Urgency</label>
+                                <select id="dec-urgency">
+                                    <option value="normal">Normal</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="critical">Critical</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Patient City</label>
+                                <input type="text" id="dec-city" placeholder="e.g., Mumbai">
+                            </div>
+                            <div class="form-group">
+                                <label>Hospital</label>
+                                <input type="text" id="dec-hospital" placeholder="e.g., Apollo Hospital">
+                            </div>
+                            <div class="form-group">
+                                <label>Procedure</label>
+                                <select id="dec-procedure">
+                                    <option value="">Select</option>
+                                    <option value="surgery">Surgery</option>
+                                    <option value="accident">Accident/Trauma</option>
+                                    <option value="transfusion">Transfusion</option>
+                                    <option value="childbirth">Childbirth</option>
+                                    <option value="cancer">Cancer Treatment</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                            🧠 Run AI Decision Engine
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Decision Result -->
+                <div id="decision-result" style="display:none;">
+                    <!-- Recommendation Card -->
+                    <div class="card decision-recommendation" id="decision-recommendation">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Ranked Sources -->
+                    <div class="card">
+                        <h3>📊 Ranked Blood Sources</h3>
+                        <div class="table-responsive">
+                            <table class="data-table" id="decision-table">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Organization</th>
+                                        <th>Type</th>
+                                        <th>City</th>
+                                        <th>Stock</th>
+                                        <th>Response</th>
+                                        <th>Fulfillment</th>
+                                        <th>Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="decision-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Score Breakdown Chart -->
+                    <div class="card chart-card">
+                        <h3>📊 Score Breakdown — Top 5</h3>
+                        <canvas id="decisionChart" height="300"></canvas>
+                    </div>
+
+                    <!-- AI Decision Explanation -->
+                    <div class="card ai-card">
+                        <div class="ai-card-header">
+                            <span class="ai-icon">🧠</span>
+                            <h3>AI Decision Explanation</h3>
+                        </div>
+                        <div class="ai-response" id="decision-ai-response"></div>
+                    </div>
+                </div>
+
+                <!-- Decision Loading -->
+                <div class="card ai-card" id="decision-loading" style="display:none;">
+                    <div class="ai-card-header">
+                        <span class="ai-icon">🧠</span>
+                        <h3>AI Decision Engine</h3>
+                        <div class="ai-thinking">
+                            <div class="dot-pulse"><span></span><span></span><span></span></div>
+                            Scoring organizations, calculating distances, analyzing fulfillment history...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ════════════════════════════════════════════ -->
+            <!-- TAB 4: TRANSFERS -->
+            <!-- ════════════════════════════════════════════ -->
+            <div class="tab-content" id="tab-transfers">
+                <div class="section-header">
+                    <h2>🔄 Inter-Organization Blood Transfers</h2>
+                </div>
+
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="data-table" id="transfers-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Blood Type</th>
+                                    <th>Units</th>
+                                    <th>Urgency</th>
+                                    <th>Status</th>
+                                    <th>Requested</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transfers-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /page-container -->
+    </main>
+
+    <!-- ══════ Transfer Request Modal ══════ -->
+    <div class="modal-backdrop" id="transfer-modal" style="display:none;" onclick="closeTransferModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>🔄 Request Blood Transfer</h3>
+                <button class="modal-close" onclick="closeTransferModal()">&times;</button>
+            </div>
+            <form id="transfer-form" onsubmit="submitTransfer(event)">
+                <div class="form-grid form-grid-2">
+                    <div class="form-group">
+                        <label>Source Organization *</label>
+                        <select id="tf-from" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Destination Organization *</label>
+                        <select id="tf-to" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Blood Type *</label>
+                        <select id="tf-blood-type" required>
+                            <option value="">Select</option>
+                            <option value="A+">A+</option><option value="A-">A-</option>
+                            <option value="B+">B+</option><option value="B-">B-</option>
+                            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                            <option value="O+">O+</option><option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Units *</label>
+                        <input type="number" id="tf-units" min="1" max="50" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Urgency</label>
+                        <select id="tf-urgency">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <input type="text" id="tf-notes" placeholder="Reason for transfer">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Transfer Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/network.js"></script>
+</body>
+</html>

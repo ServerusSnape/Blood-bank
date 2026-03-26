@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Blood Matching — Red Life Line</title>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/matching.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation menu">☰</button>
+
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+        <div class="sidebar-brand">
+            <div class="logo-icon">🩸</div>
+            <div><h1>Red Life Line</h1><span>AI Platform</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="/" class="nav-link"><span class="icon">📊</span> Dashboard</a>
+                <a href="/donor" class="nav-link"><span class="icon">👥</span> Donors</a>
+                <a href="/inventory" class="nav-link"><span class="icon">🩸</span> Inventory</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="/emergency" class="nav-link"><span class="icon">🚨</span> Emergency</a>
+                <a href="/matching" class="nav-link active"><span class="icon">🔗</span> AI Matching</a>
+                <a href="/appointment" class="nav-link"><span class="icon">📅</span> Appointments</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Intelligence</div>
+                <a href="/analytics" class="nav-link"><span class="icon">📈</span> Analytics</a>
+                <a href="/network" class="nav-link"><span class="icon">🏥</span> Network</a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="ai-badge"><div class="pulse"></div>Claude AI Connected</div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" role="main">
+        <header class="top-header">
+            <div class="page-title"><span class="icon">🔗</span> AI Blood Matching</div>
+            <div class="header-actions">
+                <div class="match-header-badge">
+                    <span class="match-ai-dot"></span> AI MATCHING ENGINE
+                </div>
+                <div class="header-time" id="live-clock"></div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- ══════ Stats Row ══════ -->
+            <div class="stats-grid match-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">🔗</div>
+                    <div class="stat-value" id="match-total">—</div>
+                    <div class="stat-label">Total Matches</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div class="stat-value" id="match-fulfilled">—</div>
+                    <div class="stat-label">Fulfilled</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">⏳</div>
+                    <div class="stat-value" id="match-pending">—</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">👥</div>
+                    <div class="stat-value" id="match-donors-available">—</div>
+                    <div class="stat-label">Available Donors</div>
+                </div>
+            </div>
+
+            <!-- ══════ Main Layout: Form + AI Agent ══════ -->
+            <div class="match-main-layout">
+
+                <!-- LEFT: Patient Requirements Form -->
+                <div class="card match-form-card">
+                    <div class="card-header match-form-header">
+                        <div class="card-title">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                            Patient Blood Requirement
+                        </div>
+                        <span class="match-form-subtitle">Find the best donor matches using AI</span>
+                    </div>
+                    <form id="match-form" onsubmit="submitMatchForm(event)">
+                        <div class="match-form-body">
+
+                            <!-- Patient Info -->
+                            <div class="match-section-title">
+                                <span class="match-section-icon">🏥</span> Patient Information
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Patient Name <span class="req">*</span></label>
+                                    <input type="text" name="patientName" class="form-control" required placeholder="e.g. Ramesh Kumar">
+                                </div>
+                                <div class="form-group">
+                                    <label>Age <span class="req">*</span></label>
+                                    <input type="number" name="patientAge" class="form-control" required min="0" max="120" placeholder="e.g. 45">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Hospital <span class="req">*</span></label>
+                                    <input type="text" name="hospital" class="form-control" required placeholder="e.g. Apollo Hospital">
+                                </div>
+                                <div class="form-group">
+                                    <label>Doctor Name <span class="req">*</span></label>
+                                    <input type="text" name="doctorName" class="form-control" required placeholder="e.g. Dr. Anil Mehta">
+                                </div>
+                            </div>
+
+                            <!-- Blood Requirements -->
+                            <div class="match-section-title" style="margin-top:18px">
+                                <span class="match-section-icon">🩸</span> Blood Requirements
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Blood Group Required <span class="req">*</span></label>
+                                    <select name="bloodType" class="form-control" required>
+                                        <option value="">Select Blood Group</option>
+                                        <option value="A+">A+</option><option value="A-">A-</option>
+                                        <option value="B+">B+</option><option value="B-">B-</option>
+                                        <option value="O+">O+</option><option value="O-">O-</option>
+                                        <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Units Required <span class="req">*</span></label>
+                                    <input type="number" name="units" class="form-control" required min="1" max="50" placeholder="e.g. 3">
+                                </div>
+                            </div>
+
+                            <!-- Medical Procedure -->
+                            <div class="match-section-title" style="margin-top:18px">
+                                <span class="match-section-icon">⚕️</span> Medical Procedure
+                            </div>
+                            <div class="procedure-selector">
+                                <label class="procedure-option">
+                                    <input type="radio" name="procedure" value="surgery" required checked>
+                                    <div class="procedure-card">
+                                        <div class="procedure-icon">🔪</div>
+                                        <div class="procedure-label">Surgery</div>
+                                    </div>
+                                </label>
+                                <label class="procedure-option">
+                                    <input type="radio" name="procedure" value="accident">
+                                    <div class="procedure-card">
+                                        <div class="procedure-icon">🚑</div>
+                                        <div class="procedure-label">Accident</div>
+                                    </div>
+                                </label>
+                                <label class="procedure-option">
+                                    <input type="radio" name="procedure" value="childbirth">
+                                    <div class="procedure-card">
+                                        <div class="procedure-icon">👶</div>
+                                        <div class="procedure-label">Childbirth</div>
+                                    </div>
+                                </label>
+                                <label class="procedure-option">
+                                    <input type="radio" name="procedure" value="cancer">
+                                    <div class="procedure-card">
+                                        <div class="procedure-icon">🎗️</div>
+                                        <div class="procedure-label">Cancer</div>
+                                    </div>
+                                </label>
+                                <label class="procedure-option">
+                                    <input type="radio" name="procedure" value="other">
+                                    <div class="procedure-card">
+                                        <div class="procedure-icon">📋</div>
+                                        <div class="procedure-label">Other</div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Timing -->
+                            <div class="match-section-title" style="margin-top:18px">
+                                <span class="match-section-icon">⏱</span> Timing
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Required By Date <span class="req">*</span></label>
+                                    <input type="date" name="requiredDate" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Required By Time <span class="req">*</span></label>
+                                    <input type="time" name="requiredTime" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <!-- Special Requirements -->
+                            <div class="match-section-title" style="margin-top:18px">
+                                <span class="match-section-icon">🛡️</span> Special Requirements
+                            </div>
+                            <div class="special-req-grid">
+                                <label class="special-req-option">
+                                    <input type="checkbox" name="specialReqs" value="CMV Negative">
+                                    <div class="special-req-card">
+                                        <span class="special-req-icon">🧬</span>
+                                        <span class="special-req-label">CMV Negative</span>
+                                    </div>
+                                </label>
+                                <label class="special-req-option">
+                                    <input type="checkbox" name="specialReqs" value="Irradiated">
+                                    <div class="special-req-card">
+                                        <span class="special-req-icon">☢️</span>
+                                        <span class="special-req-label">Irradiated</span>
+                                    </div>
+                                </label>
+                                <label class="special-req-option">
+                                    <input type="checkbox" name="specialReqs" value="Washed">
+                                    <div class="special-req-card">
+                                        <span class="special-req-icon">💧</span>
+                                        <span class="special-req-label">Washed</span>
+                                    </div>
+                                </label>
+                                <label class="special-req-option">
+                                    <input type="checkbox" name="specialReqs" value="Leukocyte Reduced">
+                                    <div class="special-req-card">
+                                        <span class="special-req-icon">🔬</span>
+                                        <span class="special-req-label">Leukocyte Reduced</span>
+                                    </div>
+                                </label>
+                                <label class="special-req-option">
+                                    <input type="checkbox" name="specialReqs" value="Fresh (<7 days)">
+                                    <div class="special-req-card">
+                                        <span class="special-req-icon">🕐</span>
+                                        <span class="special-req-label">Fresh (&lt;7 days)</span>
+                                    </div>
+                                </label>
+                                <label class="special-req-option">
+                                    <input type="checkbox" name="specialReqs" value="HLA Matched">
+                                    <div class="special-req-card">
+                                        <span class="special-req-icon">🧪</span>
+                                        <span class="special-req-label">HLA Matched</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Submit -->
+                            <button type="submit" class="match-submit-btn" id="match-submit-btn">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                FIND MATCHING DONORS
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RIGHT: AI Blood Matching Agent -->
+                <div class="card match-ai-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            AI Blood Matching Agent
+                        </div>
+                        <span class="badge info" id="ai-match-status">Awaiting Request</span>
+                    </div>
+                    <div class="match-ai-body" id="match-ai-body">
+                        <div class="match-ai-placeholder">
+                            <div class="match-ai-icon-wrap">
+                                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linecap="round">
+                                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                </svg>
+                            </div>
+                            <h3>AI Donor Matching</h3>
+                            <p>Submit a patient requirement and the AI will:</p>
+                            <ul>
+                                <li>🔍 Search and rank compatible donors</li>
+                                <li>📊 Score each donor by compatibility & proximity</li>
+                                <li>📱 Generate personalized outreach messages</li>
+                                <li>📈 Predict donor acceptance likelihood</li>
+                                <li>🔄 Suggest alternative compatible blood groups</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════ Match Results (Donor Cards) ══════ -->
+            <div class="card" id="match-results-card" style="display:none; margin-top:28px">
+                <div class="card-header">
+                    <div class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Matched Donors — Ranked by Score
+                    </div>
+                    <span class="badge success" id="match-results-count">0 donors</span>
+                </div>
+                <div class="match-results-grid" id="match-results-grid">
+                </div>
+            </div>
+
+            <!-- ══════ Blood Group Compatibility Chart ══════ -->
+            <div class="section-label" style="margin-top:32px">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    Blood Group Compatibility Chart
+                </h2>
+                <span class="badge info">Interactive Matrix</span>
+            </div>
+            <div class="card match-compat-card">
+                <div class="card-header">
+                    <div class="card-title">🧬 Who Can Donate to Whom?</div>
+                    <div class="compat-legend">
+                        <span class="compat-legend-item"><span class="compat-dot green"></span> Compatible</span>
+                        <span class="compat-legend-item"><span class="compat-dot red"></span> Not Compatible</span>
+                    </div>
+                </div>
+                <div class="compat-matrix-wrap">
+                    <div class="compat-matrix-note">
+                        <strong>Rows</strong> = Donor Blood Type → <strong>Columns</strong> = Recipient Blood Type
+                    </div>
+                    <div id="compat-matrix"></div>
+                </div>
+            </div>
+
+            <!-- ══════ Matching History Table ══════ -->
+            <div class="section-label" style="margin-top:32px">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Matching History
+                </h2>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📋 Past Matching Requests</div>
+                    <div class="table-filters">
+                        <select id="history-status-filter" class="form-control filter-select" onchange="filterMatchHistory()">
+                            <option value="">All Statuses</option>
+                            <option value="fulfilled">Fulfilled</option>
+                            <option value="pending">Pending</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                        <select id="history-blood-filter" class="form-control filter-select" onchange="filterMatchHistory()">
+                            <option value="">All Blood Groups</option>
+                            <option value="A+">A+</option><option value="A-">A-</option>
+                            <option value="B+">B+</option><option value="B-">B-</option>
+                            <option value="O+">O+</option><option value="O-">O-</option>
+                            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="match-history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Patient</th>
+                                <th>Blood Group</th>
+                                <th>Units</th>
+                                <th>Procedure</th>
+                                <th>Donors Matched</th>
+                                <th>Hospital</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="match-history-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <span class="table-count" id="match-history-count">Showing 0 records</span>
+                </div>
+            </div>
+
+            <!-- ══════ AI Chat ══════ -->
+            <div class="ai-chat-box" style="margin-top:32px">
+                <div class="ai-chat-header"><div class="ai-dot"></div>🤖 Blood Matching AI Advisor</div>
+                <div class="ai-chat-messages" id="ai-messages">
+                    <div class="ai-message bot"><div class="avatar">🤖</div><div class="bubble">I'm the Blood Matching AI Advisor. I can help with compatibility questions, cross-matching strategies, special requirements guidance, and donor selection criteria. How can I assist?</div></div>
+                </div>
+                <div class="ai-chat-input">
+                    <input type="text" id="ai-input" placeholder="e.g. Can an A+ patient receive B- blood in an emergency?" onkeydown="handleAIChatKey(event)">
+                    <button onclick="sendAIMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/matching.js"></script>
+</body>
+</html>

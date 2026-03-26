@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Registration — Red Life Line</title>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/donor.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation menu">☰</button>
+
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+        <div class="sidebar-brand">
+            <div class="logo-icon">🩸</div>
+            <div><h1>Red Life Line</h1><span>AI Platform</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="/" class="nav-link"><span class="icon">📊</span> Dashboard</a>
+                <a href="/donor" class="nav-link active"><span class="icon">👥</span> Donors</a>
+                <a href="/inventory" class="nav-link"><span class="icon">🩸</span> Inventory</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="/emergency" class="nav-link"><span class="icon">🚨</span> Emergency</a>
+                <a href="/matching" class="nav-link"><span class="icon">🔗</span> AI Matching</a>
+                <a href="/appointment" class="nav-link"><span class="icon">📅</span> Appointments</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Intelligence</div>
+                <a href="/analytics" class="nav-link"><span class="icon">📈</span> Analytics</a>
+                <a href="/network" class="nav-link"><span class="icon">🏥</span> Network</a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="ai-badge"><div class="pulse"></div>Claude AI Connected</div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" role="main">
+        <header class="top-header">
+            <div class="page-title"><span class="icon">👥</span> Donor Registration & Management</div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="scrollToForm()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Register New Donor
+                </button>
+                <div class="header-time" id="live-clock"></div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- ══════ Stats Row ══════ -->
+            <div class="stats-grid stats-grid-4">
+                <div class="stat-card">
+                    <div class="stat-icon red">👥</div>
+                    <div class="stat-value" id="donor-count">—</div>
+                    <div class="stat-label">Total Donors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div class="stat-value" id="eligible-count">—</div>
+                    <div class="stat-label">Eligible Now</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">⏳</div>
+                    <div class="stat-value" id="review-count">—</div>
+                    <div class="stat-label">Under Review</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue">🩸</div>
+                    <div class="stat-value" id="total-donations-count">—</div>
+                    <div class="stat-label">Total Donations</div>
+                </div>
+            </div>
+
+            <!-- ══════ Registration Form + AI Eligibility ══════ -->
+            <div class="donor-layout" id="registration-section">
+                <!-- LEFT — Registration Form -->
+                <div class="card donor-form-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+                            New Donor Registration
+                        </div>
+                    </div>
+                    <form id="donor-registration-form" onsubmit="registerDonor(event)">
+                        <!-- Personal Info -->
+                        <div class="form-section">
+                            <div class="form-section-title">
+                                <span class="form-section-num">1</span>
+                                Personal Information
+                            </div>
+                            <div class="form-group">
+                                <label>Full Name <span class="required">*</span></label>
+                                <input type="text" name="name" class="form-control" required placeholder="Enter your full name" autocomplete="name">
+                            </div>
+                            <div class="form-row form-row-3">
+                                <div class="form-group">
+                                    <label>Age <span class="required">*</span></label>
+                                    <input type="number" name="age" class="form-control" required min="1" max="100" placeholder="e.g. 25">
+                                </div>
+                                <div class="form-group">
+                                    <label>Gender <span class="required">*</span></label>
+                                    <select name="gender" class="form-control" required>
+                                        <option value="">Select</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Blood Group <span class="required">*</span></label>
+                                    <select name="bloodType" class="form-control" required>
+                                        <option value="">Select</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Info -->
+                        <div class="form-section">
+                            <div class="form-section-title">
+                                <span class="form-section-num">2</span>
+                                Contact Details
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Contact Number <span class="required">*</span></label>
+                                    <input type="tel" name="phone" class="form-control" required placeholder="+91 98765 43210" autocomplete="tel">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address <span class="required">*</span></label>
+                                    <input type="email" name="email" class="form-control" required placeholder="donor@example.com" autocomplete="email">
+                                </div>
+                            </div>
+                            <div class="form-row form-row-3">
+                                <div class="form-group">
+                                    <label>City <span class="required">*</span></label>
+                                    <input type="text" name="city" class="form-control" required placeholder="e.g. Mumbai">
+                                </div>
+                                <div class="form-group">
+                                    <label>State <span class="required">*</span></label>
+                                    <input type="text" name="state" class="form-control" required placeholder="e.g. Maharashtra">
+                                </div>
+                                <div class="form-group">
+                                    <label>Pincode <span class="required">*</span></label>
+                                    <input type="text" name="pincode" class="form-control" required placeholder="e.g. 400001" pattern="[0-9]{5,6}" title="Enter 5 or 6 digit pincode">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Medical Info -->
+                        <div class="form-section">
+                            <div class="form-section-title">
+                                <span class="form-section-num">3</span>
+                                Medical & Donation History
+                            </div>
+                            <div class="form-group">
+                                <label>Last Donation Date</label>
+                                <input type="date" name="lastDonation" class="form-control" max="">
+                                <span class="form-hint">Leave empty if this is your first donation</span>
+                            </div>
+                            <div class="form-group">
+                                <label>Medical Conditions</label>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="Diabetes">
+                                        <span class="checkmark"></span>
+                                        <span class="checkbox-label">🩺 Diabetes</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="High Blood Pressure">
+                                        <span class="checkmark"></span>
+                                        <span class="checkbox-label">💓 High Blood Pressure</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="Heart Disease">
+                                        <span class="checkmark"></span>
+                                        <span class="checkbox-label">❤️‍🩹 Heart Disease</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="None" id="condition-none">
+                                        <span class="checkmark"></span>
+                                        <span class="checkbox-label">✅ None of the above</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Availability</label>
+                                <div class="toggle-container">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="available" id="availability-toggle" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                    <span class="toggle-label" id="availability-label">✅ Available for Donation</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="form-actions">
+                            <button type="reset" class="btn btn-secondary" onclick="resetForm()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                                Reset
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+                                Register & Check Eligibility
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RIGHT — AI Eligibility Result + Profile Card -->
+                <div class="donor-right-panel">
+                    <!-- AI Eligibility Checker -->
+                    <div class="card ai-eligibility-card" id="eligibility-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                AI Eligibility Checker
+                            </div>
+                            <span class="badge info">Claude AI</span>
+                        </div>
+                        <div class="eligibility-body" id="eligibility-body">
+                            <div class="eligibility-placeholder">
+                                <div class="eligibility-placeholder-icon">
+                                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1" stroke-linecap="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        <path d="M9 12l2 2 4-4" stroke="var(--text-muted)" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <h3>AI Eligibility Screening</h3>
+                                <p>Submit the registration form and our AI will automatically verify eligibility based on:</p>
+                                <ul class="eligibility-criteria-list">
+                                    <li><span class="criteria-icon">🎂</span> Age (18–65 years)</li>
+                                    <li><span class="criteria-icon">📅</span> Last donation (90-day gap)</li>
+                                    <li><span class="criteria-icon">🩺</span> Medical conditions</li>
+                                    <li><span class="criteria-icon">📋</span> Overall health profile</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Card (appears after registration) -->
+                    <div class="card donor-profile-card" id="profile-card" style="display:none">
+                        <div class="profile-header">
+                            <div class="profile-blood-badge" id="profile-blood-badge">O+</div>
+                            <div class="profile-info">
+                                <h3 id="profile-name">—</h3>
+                                <p id="profile-location">—</p>
+                            </div>
+                            <div id="profile-status-badge" class="eligibility-badge eligible">ELIGIBLE</div>
+                        </div>
+                        <div class="profile-stats-row">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value" id="profile-donations">0</div>
+                                <div class="profile-stat-label">Total Donations</div>
+                            </div>
+                            <div class="profile-stat-divider"></div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value" id="profile-next-date">—</div>
+                                <div class="profile-stat-label">Next Eligible</div>
+                            </div>
+                            <div class="profile-stat-divider"></div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value" id="profile-availability">—</div>
+                                <div class="profile-stat-label">Availability</div>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="editProfile()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                Edit Profile
+                            </button>
+                            <button class="btn btn-primary btn-sm" onclick="window.location.href='/appointment'">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                Schedule Donation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════ Searchable Donors Table ══════ -->
+            <div class="card" style="margin-top:32px">
+                <div class="card-header">
+                    <div class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Registered Donors
+                    </div>
+                    <div class="table-actions">
+                        <div class="search-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="donor-search" placeholder="Search by name, blood group, or city..." oninput="filterDonors()">
+                        </div>
+                        <select id="filter-blood" class="form-control filter-select" onchange="filterDonors()">
+                            <option value="">All Blood Groups</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                        <select id="filter-status" class="form-control filter-select" onchange="filterDonors()">
+                            <option value="">All Status</option>
+                            <option value="eligible">Eligible</option>
+                            <option value="not-eligible">Not Eligible</option>
+                            <option value="review">Under Review</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="donors-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Blood Group</th>
+                                <th>City</th>
+                                <th>Status</th>
+                                <th>Last Donation</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donors-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <span class="table-count" id="table-count">Showing 0 donors</span>
+                </div>
+            </div>
+
+            <!-- ══════ AI Chat ══════ -->
+            <div class="ai-chat-box" style="margin-top:32px">
+                <div class="ai-chat-header"><div class="ai-dot"></div>🤖 Ask AI about donor eligibility</div>
+                <div class="ai-chat-messages" id="ai-messages">
+                    <div class="ai-message bot"><div class="avatar">🤖</div><div class="bubble">Ask me about donor eligibility criteria, blood donation intervals, or health requirements for donors.</div></div>
+                </div>
+                <div class="ai-chat-input">
+                    <input type="text" id="ai-input" placeholder="e.g. Can a person with controlled diabetes donate blood?" onkeydown="handleAIChatKey(event)">
+                    <button onclick="sendAIMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/donor.js"></script>
+</body>
+</html>

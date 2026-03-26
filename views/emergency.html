@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency SOS — Red Life Line</title>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/emergency.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation menu">☰</button>
+
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+        <div class="sidebar-brand">
+            <div class="logo-icon">🩸</div>
+            <div><h1>Red Life Line</h1><span>AI Platform</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="/" class="nav-link"><span class="icon">📊</span> Dashboard</a>
+                <a href="/donor" class="nav-link"><span class="icon">👥</span> Donors</a>
+                <a href="/inventory" class="nav-link"><span class="icon">🩸</span> Inventory</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="/emergency" class="nav-link active"><span class="icon">🚨</span> Emergency</a>
+                <a href="/matching" class="nav-link"><span class="icon">🔗</span> AI Matching</a>
+                <a href="/appointment" class="nav-link"><span class="icon">📅</span> Appointments</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Intelligence</div>
+                <a href="/analytics" class="nav-link"><span class="icon">📈</span> Analytics</a>
+                <a href="/network" class="nav-link"><span class="icon">🏥</span> Network</a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="ai-badge"><div class="pulse"></div>Claude AI Connected</div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" role="main">
+        <header class="top-header">
+            <div class="page-title"><span class="icon">🚨</span> Emergency SOS Center</div>
+            <div class="header-actions">
+                <div class="sos-header-badge">
+                    <span class="sos-pulse-dot"></span> EMERGENCY SYSTEM ACTIVE
+                </div>
+                <div class="header-time" id="live-clock"></div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- ══════ Stats Row ══════ -->
+            <div class="stats-grid sos-stats-grid">
+                <div class="stat-card sos-stat-critical">
+                    <div class="stat-icon red">🚨</div>
+                    <div class="stat-value" id="sos-active">—</div>
+                    <div class="stat-label">Active Emergencies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">🔍</div>
+                    <div class="stat-value" id="sos-searching">—</div>
+                    <div class="stat-label">Searching Donors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div class="stat-value" id="sos-fulfilled">—</div>
+                    <div class="stat-label">Fulfilled</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue">👥</div>
+                    <div class="stat-value" id="sos-donors-contacted">—</div>
+                    <div class="stat-label">Donors Contacted</div>
+                </div>
+            </div>
+
+            <!-- ══════ Main SOS Layout ══════ -->
+            <div class="sos-main-layout">
+
+                <!-- LEFT: Emergency Request Form -->
+                <div class="card sos-form-card">
+                    <div class="card-header sos-form-header">
+                        <div class="card-title">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            Emergency Blood Request
+                        </div>
+                        <span class="sos-form-subtitle">Submit an urgent blood requirement</span>
+                    </div>
+                    <form id="sos-form" onsubmit="submitEmergencyForm(event)">
+                        <div class="sos-form-body">
+                            <!-- Patient Info -->
+                            <div class="sos-section-title">
+                                <span class="sos-section-icon">🏥</span> Patient &amp; Hospital Details
+                            </div>
+                            <div class="form-group">
+                                <label>Patient Name <span class="req">*</span></label>
+                                <input type="text" name="patientName" class="form-control" required placeholder="e.g. Ramesh Kumar">
+                            </div>
+                            <div class="form-group">
+                                <label>Hospital Name <span class="req">*</span></label>
+                                <input type="text" name="hospital" class="form-control" required placeholder="e.g. City General Hospital">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Blood Group Required <span class="req">*</span></label>
+                                    <select name="bloodType" class="form-control" required>
+                                        <option value="">Select Blood Group</option>
+                                        <option value="A+">A+</option><option value="A-">A-</option>
+                                        <option value="B+">B+</option><option value="B-">B-</option>
+                                        <option value="O+">O+</option><option value="O-">O-</option>
+                                        <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Units Required <span class="req">*</span></label>
+                                    <input type="number" name="units" class="form-control" required min="1" max="50" placeholder="e.g. 5">
+                                </div>
+                            </div>
+
+                            <!-- Contact Info -->
+                            <div class="sos-section-title" style="margin-top:18px">
+                                <span class="sos-section-icon">📞</span> Contact Information
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Contact Person <span class="req">*</span></label>
+                                    <input type="text" name="contactName" class="form-control" required placeholder="e.g. Dr. Anil Mehta">
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number <span class="req">*</span></label>
+                                    <input type="tel" name="contactPhone" class="form-control" required placeholder="e.g. +91 98765 43210">
+                                </div>
+                            </div>
+
+                            <!-- Location -->
+                            <div class="sos-section-title" style="margin-top:18px">
+                                <span class="sos-section-icon">📍</span> Location
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>City <span class="req">*</span></label>
+                                    <input type="text" name="city" class="form-control" required placeholder="e.g. Mumbai">
+                                </div>
+                                <div class="form-group">
+                                    <label>Address</label>
+                                    <input type="text" name="address" class="form-control" placeholder="e.g. 123 Marine Drive">
+                                </div>
+                            </div>
+
+                            <!-- Urgency -->
+                            <div class="sos-section-title" style="margin-top:18px">
+                                <span class="sos-section-icon">⏱</span> Urgency Level
+                            </div>
+                            <div class="urgency-selector">
+                                <label class="urgency-option critical">
+                                    <input type="radio" name="urgency" value="critical" required checked>
+                                    <div class="urgency-card">
+                                        <div class="urgency-icon">🔴</div>
+                                        <div class="urgency-label">CRITICAL</div>
+                                        <div class="urgency-desc">Surgery in &lt;2 hours</div>
+                                    </div>
+                                </label>
+                                <label class="urgency-option high">
+                                    <input type="radio" name="urgency" value="high">
+                                    <div class="urgency-card">
+                                        <div class="urgency-icon">🟠</div>
+                                        <div class="urgency-label">HIGH</div>
+                                        <div class="urgency-desc">Within today</div>
+                                    </div>
+                                </label>
+                                <label class="urgency-option medium">
+                                    <input type="radio" name="urgency" value="medium">
+                                    <div class="urgency-card">
+                                        <div class="urgency-icon">🟡</div>
+                                        <div class="urgency-label">MEDIUM</div>
+                                        <div class="urgency-desc">Within 2 days</div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Submit -->
+                            <button type="submit" class="sos-submit-btn" id="sos-submit-btn">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                SUBMIT EMERGENCY REQUEST
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RIGHT: AI Emergency Response Agent -->
+                <div class="card sos-ai-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            AI Emergency Response Agent
+                        </div>
+                        <span class="badge info" id="ai-status-badge">Awaiting Request</span>
+                    </div>
+                    <div class="sos-ai-body" id="sos-ai-body">
+                        <div class="sos-ai-placeholder">
+                            <div class="sos-ai-icon-wrap">
+                                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linecap="round">
+                                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                            </div>
+                            <h3>Emergency AI Response</h3>
+                            <p>Submit an emergency request and the AI will immediately:</p>
+                            <ul>
+                                <li>🔍 Identify nearest matching donors</li>
+                                <li>📱 Generate personalized SOS messages</li>
+                                <li>⏱ Calculate estimated response time</li>
+                                <li>🔄 Suggest alternative compatible blood groups</li>
+                                <li>🏥 Locate nearest blood banks with stock</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════ Emergency Alerts Panel ══════ -->
+            <div class="card sos-alerts-card" id="sos-alerts-card" style="display:none; margin-top:28px">
+                <div class="card-header">
+                    <div class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        Live Emergency Alerts
+                    </div>
+                    <span class="badge danger sos-live-badge"><span class="sos-live-dot"></span> LIVE</span>
+                </div>
+                <div class="sos-alerts-body" id="sos-alerts-body">
+                </div>
+            </div>
+
+            <!-- ══════ Map Placeholder Section ══════ -->
+            <div class="card" id="sos-map-card" style="display:none; margin-top:28px">
+                <div class="card-header">
+                    <div class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                        Emergency Response Map
+                    </div>
+                    <span class="badge info">Donor &amp; Hospital Locations</span>
+                </div>
+                <div class="sos-map-container" id="sos-map-container">
+                </div>
+            </div>
+
+            <!-- ══════ Live Emergency Tracker ══════ -->
+            <div class="section-label" style="margin-top:32px">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Live Emergency Tracker
+                </h2>
+                <span class="badge danger"><span class="sos-live-dot"></span> Real-time</span>
+            </div>
+            <div class="sos-tracker-grid" id="sos-tracker-grid">
+            </div>
+
+            <!-- ══════ AI Chat ══════ -->
+            <div class="ai-chat-box" style="margin-top:32px">
+                <div class="ai-chat-header"><div class="ai-dot"></div>🤖 Emergency AI Advisor</div>
+                <div class="ai-chat-messages" id="ai-messages">
+                    <div class="ai-message bot"><div class="avatar">🤖</div><div class="bubble">I'm the Emergency AI Advisor. I can help with emergency blood request protocols, cross-matching strategies, donor outreach, and alternative supply options. How can I assist?</div></div>
+                </div>
+                <div class="ai-chat-input">
+                    <input type="text" id="ai-input" placeholder="e.g. What should we do if O- is unavailable for a critical surgery?" onkeydown="handleAIChatKey(event)">
+                    <button onclick="sendAIMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/emergency.js"></script>
+</body>
+</html>
